@@ -41,7 +41,7 @@ reports/              regression matrix and determinism results, plus JUnit XML 
 ## Results
 
 All numbers come from `npm run matrix` and `npm run determinism`. The raw outputs are in
-`reports/`. Wall times were measured while about 9 other agents were using the same machine, so
+`reports/`. Wall times were measured while other heavy jobs were running on the same machine, so
 treat them as rough. The counts are exact.
 
 ### Catching regressions (`reports/regression-matrix.md`)
@@ -231,7 +231,7 @@ TARGET=bola-cart npm start                 # run a build on :3000 and poke it wi
 - **The suite tests a server it starts in-process.** It can't point at a deployed URL yet.
   `TARGET` selects a build, not a host. Supporting a host would mean replacing `startShop()` with
   a base URL plus a seeding/reset endpoint, which a real deployment would need anyway.
-- **Timing figures are noisy**, because other agents shared the CPU while they were measured.
+- **Timing figures are noisy**, because other jobs shared the CPU while they were measured.
 
 ## License
 
