@@ -16,6 +16,28 @@ To prove the suite works, there are **13 "release builds"** of ShopCart. Each on
 code with **one realistic regression** switched on. `TARGET=<build>` picks the build, so the same
 suite can run against any of them.
 
+## Tech stack
+
+- **Runtime:** Node.js 20.11 or newer, ES modules (`"type": "module"`)
+- **Server:** Express 4 (`src/`)
+- **Contract checks:** Ajv 2020-12 with `ajv-formats`, validating against `openapi.yaml` (parsed with `yaml`)
+- **Test runner:** the built-in `node:test` runner, with a custom reporter in `scripts/`
+- **Lint:** ESLint 9 with a flat config (`eslint.config.js`)
+- **CI:** GitHub Actions (`.github/workflows/ci.yml`)
+
+## Repository layout
+
+```text
+openapi.yaml          OpenAPI 3.1 spec for ShopCart; the contract the suite checks against
+src/                  ShopCart: app.js (routes), pricing.js (tax, discounts, shipping),
+                      seed.js (initial data), server.js (entry point), builds.js (13 regression switches)
+tests/                the regression suite (8 files) and tests/helpers/ (harness, contract validator)
+naive/smoke.test.js   the naive Postman-style baseline suite (10 tests)
+scripts/              run-suite.js, matrix.js, determinism.js, json-reporter.js
+reports/              regression matrix and determinism results, plus JUnit XML per build
+.github/workflows/    lint, correct-build suite, and the expected-failure matrix
+```
+
 ## Results
 
 All numbers come from `npm run matrix` and `npm run determinism`. The raw outputs are in
@@ -73,7 +95,8 @@ before `add item` gets a 422, because the cart is below the coupon's minimum sub
 
 One full run of the suite (119 tests, 8 files in parallel processes, a fresh server per test)
 took **11.5 s** of wall time in the unshuffled matrix run. Across the 20 shuffled, concurrent runs
-(3 suites running at once) the median was **9.6 s** (min 8.0 s, max 16.6 s). The naive suite took 4.9 s. Against the regression builds, where 3 suites ran in parallel, it took 5.9-12.5 s per build.
+(3 suites running at once) the median was **9.6 s** (min 8.0 s, max 16.6 s). The naive suite took 4.9 s.
+Against the regression builds, where 3 suites ran in parallel, it took 5.9-12.5 s per build.
 
 ## How the suite is built
 
@@ -163,7 +186,9 @@ src/builds.js          the 13 regression switches; src/app.js + src/pricing.js h
    runs in the order it was written. The real suite's 0 / 2,380 is the result of isolating every
    test by construction.
 
-## Run it
+## Getting started
+
+Prerequisites: Node.js 20.11 or newer, and npm.
 
 ```bash
 npm ci
@@ -189,7 +214,7 @@ TARGET=bola-cart npm start                 # run a build on :3000 and poke it wi
   build. A job goes **red if the suite passes**, meaning the regression slipped through. Each job
   uploads its JUnit XML, which shows the tests that caught the regression.
 
-## Limits
+## Limitations
 
 - **The regressions are ones I planted, and I wrote the tests knowing what they were.** 13 of 13
   shows the suite *can* detect each class of bug. It does not show that it would catch an
@@ -207,3 +232,7 @@ TARGET=bola-cart npm start                 # run a build on :3000 and poke it wi
   `TARGET` selects a build, not a host. Supporting a host would mean replacing `startShop()` with
   a base URL plus a seeding/reset endpoint, which a real deployment would need anyway.
 - **Timing figures are noisy**, because other agents shared the CPU while they were measured.
+
+## License
+
+MIT, as declared in `package.json`.
