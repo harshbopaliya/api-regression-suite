@@ -1,0 +1,372 @@
+openapi: 3.1.0
+info:
+  title: ShopCart Checkout API
+  version: 1.0.0
+  description: |
+    Products, carts, coupons, tax, shipping and checkout. All money is in integer cents (USD).
+    Authenticated endpoints take `Authorization: Bearer <token>`. Errors always use the `Error` shape.
+servers:
+  - url: http://localhost:3000
+security:
+  - bearer: []
+
+paths:
+  /v1/products:
+    get:
+      operationId: listProducts
+      security: []
+      parameters:
+        - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 50, default: 20 } }
+        - { name: offset, in: query, schema: { type: integer, minimum: 0, default: 0 } }
+      responses:
+        "200":
+          description: A page of products
+          content: { application/json: { schema: { $ref: "#/components/schemas/ProductPage" } } }
+        "400": { $ref: "#/components/responses/BadRequest" }
+
+  /v1/products/{productId}:
+    get:
+      operationId: getProduct
+      security: []
+      parameters: [{ $ref: "#/components/parameters/productId" }]
+      responses:
+        "200":
+          description: The product
+          content: { application/json: { schema: { $ref: "#/components/schemas/Product" } } }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /v1/carts:
+    post:
+      operationId: createCart
+      responses:
+        "201":
+          description: A new empty cart owned by the caller
+          content: { application/json: { schema: { $ref: "#/components/schemas/Cart" } } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+
+  /v1/carts/{cartId}:
+    get:
+      operationId: getCart
+      parameters: [{ $ref: "#/components/parameters/cartId" }]
+      responses:
+        "200":
+          description: The cart with computed totals
+          content: { application/json: { schema: { $ref: "#/components/schemas/Cart" } } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /v1/carts/{cartId}/items:
+    post:
+      operationId: addCartItem
+      description: Adds a product. If it is already in the cart the quantities are summed (max 10 per line).
+      parameters: [{ $ref: "#/components/parameters/cartId" }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [product_id, quantity]
+              properties:
+                product_id: { type: string }
+                quantity: { $ref: "#/components/schemas/Quantity" }
+      responses:
+        "201":
+          description: Updated cart
+          content: { application/json: { schema: { $ref: "#/components/schemas/Cart" } } }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+
+  /v1/carts/{cartId}/items/{productId}:
+    patch:
+      operationId: updateCartItem
+      parameters:
+        - { $ref: "#/components/parameters/cartId" }
+        - { $ref: "#/components/parameters/productId" }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [quantity]
+              properties:
+                quantity: { $ref: "#/components/schemas/Quantity" }
+      responses:
+        "200":
+          description: Updated cart
+          content: { application/json: { schema: { $ref: "#/components/schemas/Cart" } } }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+    delete:
+      operationId: removeCartItem
+      parameters:
+        - { $ref: "#/components/parameters/cartId" }
+        - { $ref: "#/components/parameters/productId" }
+      responses:
+        "200":
+          description: Updated cart
+          content: { application/json: { schema: { $ref: "#/components/schemas/Cart" } } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+
+  /v1/carts/{cartId}/coupon:
+    put:
+      operationId: applyCoupon
+      description: Applies a coupon. One coupon per cart.
+      parameters: [{ $ref: "#/components/parameters/cartId" }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [code]
+              properties:
+                code: { type: string, minLength: 1, maxLength: 32 }
+      responses:
+        "200":
+          description: Updated cart
+          content: { application/json: { schema: { $ref: "#/components/schemas/Cart" } } }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        "422": { $ref: "#/components/responses/Unprocessable" }
+    delete:
+      operationId: removeCoupon
+      parameters: [{ $ref: "#/components/parameters/cartId" }]
+      responses:
+        "200":
+          description: Updated cart
+          content: { application/json: { schema: { $ref: "#/components/schemas/Cart" } } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+
+  /v1/carts/{cartId}/checkout:
+    post:
+      operationId: checkout
+      parameters:
+        - { $ref: "#/components/parameters/cartId" }
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema: { type: string, minLength: 1, maxLength: 255 }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [shipping_address, payment_token]
+              properties:
+                shipping_address: { $ref: "#/components/schemas/Address" }
+                payment_token: { type: string, minLength: 1 }
+      responses:
+        "201":
+          description: Order placed (or replayed, with `Idempotent-Replayed true`)
+          headers:
+            Idempotent-Replayed: { schema: { type: string, enum: ["true"] } }
+          content: { application/json: { schema: { $ref: "#/components/schemas/Order" } } }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "402":
+          description: Payment declined (final; replayed for the same key)
+          content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        "422": { $ref: "#/components/responses/Unprocessable" }
+
+  /v1/orders:
+    get:
+      operationId: listOrders
+      parameters:
+        - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 50, default: 20 } }
+        - { name: offset, in: query, schema: { type: integer, minimum: 0, default: 0 } }
+      responses:
+        "200":
+          description: The caller's orders, oldest first
+          content: { application/json: { schema: { $ref: "#/components/schemas/OrderPage" } } }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+
+  /v1/orders/{orderId}:
+    get:
+      operationId: getOrder
+      parameters:
+        - { name: orderId, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: The order
+          content: { application/json: { schema: { $ref: "#/components/schemas/Order" } } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /v1/admin/products/{productId}:
+    patch:
+      operationId: adminUpdateProduct
+      parameters: [{ $ref: "#/components/parameters/productId" }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              minProperties: 1
+              properties:
+                price_cents: { type: integer, minimum: 1 }
+                stock: { type: integer, minimum: 0 }
+      responses:
+        "200":
+          description: The updated product
+          content: { application/json: { schema: { $ref: "#/components/schemas/Product" } } }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+components:
+  securitySchemes:
+    bearer: { type: http, scheme: bearer }
+
+  parameters:
+    cartId: { name: cartId, in: path, required: true, schema: { type: string } }
+    productId: { name: productId, in: path, required: true, schema: { type: string } }
+
+  responses:
+    BadRequest:
+      description: Malformed request (bad JSON, wrong type, out-of-range value)
+      content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } }
+    Unauthorized:
+      description: Missing or invalid bearer token
+      content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } }
+    Forbidden:
+      description: Authenticated but not allowed
+      content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } }
+    NotFound:
+      description: Not found (also returned for resources owned by someone else)
+      content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } }
+    Conflict:
+      description: Conflicts with current state (closed cart, stock, coupon already applied, request in progress)
+      content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } }
+    Unprocessable:
+      description: Well-formed but semantically invalid (expired coupon, empty cart, key reuse)
+      content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } }
+
+  schemas:
+    Cents: { type: integer, minimum: 0 }
+    Quantity: { type: integer, minimum: 1, maximum: 10 }
+
+    Error:
+      type: object
+      additionalProperties: false
+      required: [error]
+      properties:
+        error:
+          type: object
+          additionalProperties: false
+          required: [code, message]
+          properties:
+            code: { type: string, pattern: "^[a-z_]+$" }
+            message: { type: string }
+            details: { type: array, items: { type: string } }
+
+    Product:
+      type: object
+      additionalProperties: false
+      required: [id, name, price_cents, stock]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        price_cents: { type: integer, minimum: 1 }
+        stock: { type: integer, minimum: 0 }
+
+    ProductPage:
+      type: object
+      additionalProperties: false
+      required: [items, total, limit, offset, next_offset]
+      properties:
+        items: { type: array, items: { $ref: "#/components/schemas/Product" } }
+        total: { type: integer, minimum: 0 }
+        limit: { type: integer, minimum: 1 }
+        offset: { type: integer, minimum: 0 }
+        next_offset: { type: [integer, "null"] }
+
+    Totals:
+      type: object
+      additionalProperties: false
+      required: [subtotal_cents, discount_cents, tax_cents, shipping_cents, total_cents]
+      properties:
+        subtotal_cents: { $ref: "#/components/schemas/Cents" }
+        discount_cents: { $ref: "#/components/schemas/Cents" }
+        tax_cents: { $ref: "#/components/schemas/Cents" }
+        shipping_cents: { $ref: "#/components/schemas/Cents" }
+        total_cents: { $ref: "#/components/schemas/Cents" }
+
+    CartLine:
+      type: object
+      additionalProperties: false
+      required: [product_id, name, quantity, unit_price_cents, line_total_cents]
+      properties:
+        product_id: { type: string }
+        name: { type: string }
+        quantity: { $ref: "#/components/schemas/Quantity" }
+        unit_price_cents: { type: integer, minimum: 1 }
+        line_total_cents: { $ref: "#/components/schemas/Cents" }
+
+    Cart:
+      type: object
+      additionalProperties: false
+      required: [id, status, lines, coupon_code, totals]
+      properties:
+        id: { type: string }
+        status: { type: string, enum: [open, checked_out] }
+        lines: { type: array, items: { $ref: "#/components/schemas/CartLine" } }
+        coupon_code: { type: [string, "null"] }
+        totals: { $ref: "#/components/schemas/Totals" }
+
+    Address:
+      type: object
+      additionalProperties: false
+      required: [line1, city, postal_code, country]
+      properties:
+        line1: { type: string, minLength: 1, maxLength: 200 }
+        city: { type: string, minLength: 1, maxLength: 100 }
+        postal_code: { type: string, minLength: 1, maxLength: 20 }
+        country: { type: string, enum: [US] }
+
+    Order:
+      type: object
+      additionalProperties: false
+      required: [id, cart_id, status, lines, coupon_code, totals, shipping_address, created_at]
+      properties:
+        id: { type: string }
+        cart_id: { type: string }
+        status: { type: string, enum: [paid] }
+        lines: { type: array, minItems: 1, items: { $ref: "#/components/schemas/CartLine" } }
+        coupon_code: { type: [string, "null"] }
+        totals: { $ref: "#/components/schemas/Totals" }
+        shipping_address: { $ref: "#/components/schemas/Address" }
+        created_at: { type: string, format: date-time }
+
+    OrderPage:
+      type: object
+      additionalProperties: false
+      required: [items, total, limit, offset, next_offset]
+      properties:
+        items: { type: array, items: { $ref: "#/components/schemas/Order" } }
+        total: { type: integer, minimum: 0 }
+        limit: { type: integer, minimum: 1 }
+        offset: { type: integer, minimum: 0 }
+        next_offset: { type: [integer, "null"] }

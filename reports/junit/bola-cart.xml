@@ -1,0 +1,335 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+	<testsuite name="auth" time="0.750111" disabled="0" errors="0" tests="8" failures="3" skipped="0" hostname="INJ-IN-LAP-168">
+		<testcase name="every protected endpoint is 401 without a token" time="0.410237" classname="test"/>
+		<testcase name="malformed or unknown Authorization headers are 401" time="0.072525" classname="test"/>
+		<testcase name="BOLA: bob cannot read alice's cart (404, same body as a missing cart)" time="0.053631" classname="test" failure="Expected values to be strictly equal:200 !== 404">
+			<failure type="testCodeFailure" message="Expected values to be strictly equal:200 !== 404">
+[Error [ERR_TEST_FAILURE]: Expected values to be strictly equal:
+
+200 !== 404
+] {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 404
+  
+      at file:///C:/code%20playground/resume_folder/api-regression-suite/tests/auth.test.js:40:12
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+      at async TestContext.&lt;anonymous> (file:///C:/code%20playground/resume_folder/api-regression-suite/tests/helpers/harness.js:127:11)
+      at async Test.run (node:internal/test_runner/test:790:9)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:517:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 404,
+    operator: 'strictEqual'
+  }
+}
+			</failure>
+		</testcase>
+		<testcase name="BOLA: bob cannot modify alice's cart in any way, and it is unchanged afterwards" time="0.076014" classname="test" failure="Expected values to be strictly deep-equal:+ actual - expected  [+   201,+   200,+   200,+   200-   404,-   404,-   404,-   404  ]">
+			<failure type="testCodeFailure" message="Expected values to be strictly deep-equal:+ actual - expected  [+   201,+   200,+   200,+   200-   404,-   404,-   404,-   404  ]">
+[Error [ERR_TEST_FAILURE]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
++   201,
++   200,
++   200,
++   200
+-   404,
+-   404,
+-   404,
+-   404
+  ]] {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   201,
+  +   200,
+  +   200,
+  +   200
+  -   404,
+  -   404,
+  -   404,
+  -   404
+    ]
+      at file:///C:/code%20playground/resume_folder/api-regression-suite/tests/auth.test.js:53:12
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+      at async TestContext.&lt;anonymous> (file:///C:/code%20playground/resume_folder/api-regression-suite/tests/helpers/harness.js:127:11)
+      at async Test.run (node:internal/test_runner/test:790:9)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:517:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 201, 200, 200, 200 ],
+    expected: [ 404, 404, 404, 404 ],
+    operator: 'deepStrictEqual'
+  }
+}
+			</failure>
+		</testcase>
+		<testcase name="BOLA: bob cannot check out alice's cart" time="0.033408" classname="test" failure="Expected values to be strictly equal:201 !== 404">
+			<failure type="testCodeFailure" message="Expected values to be strictly equal:201 !== 404">
+[Error [ERR_TEST_FAILURE]: Expected values to be strictly equal:
+
+201 !== 404
+] {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 404
+  
+      at file:///C:/code%20playground/resume_folder/api-regression-suite/tests/auth.test.js:60:12
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+      at async TestContext.&lt;anonymous> (file:///C:/code%20playground/resume_folder/api-regression-suite/tests/helpers/harness.js:127:11)
+      at async Test.run (node:internal/test_runner/test:790:9)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:517:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 404,
+    operator: 'strictEqual'
+  }
+}
+			</failure>
+		</testcase>
+		<testcase name="BOLA: bob cannot read alice's order, and his order list is empty" time="0.052255" classname="test"/>
+		<testcase name="a customer cannot use the admin API (403) and nothing changes" time="0.029232" classname="test"/>
+		<testcase name="an admin can update price and stock" time="0.019435" classname="test"/>
+	</testsuite>
+	<testsuite name="cart" time="1.732799" disabled="0" errors="0" tests="29" failures="0" skipped="0" hostname="INJ-IN-LAP-168">
+		<testcase name="a new cart is empty, open and has zero totals" time="0.329917" classname="test"/>
+		<testcase name="adding an item creates a line priced from the catalogue" time="0.396120" classname="test"/>
+		<testcase name="adding the same product again sums the quantity on one line" time="0.050970" classname="test"/>
+		<testcase name="add quantity 1 -> 201" time="0.023383" classname="test"/>
+		<testcase name="add quantity 10 -> 201" time="0.072026" classname="test"/>
+		<testcase name="add quantity 0 -> 400" time="0.072093" classname="test"/>
+		<testcase name="add quantity 11 -> 400" time="0.031121" classname="test"/>
+		<testcase name="add quantity -1 -> 400" time="0.024404" classname="test"/>
+		<testcase name="non-integer quantities (1.5, &amp;quot;2&amp;quot;, null, true) are 400, not coerced" time="0.085175" classname="test"/>
+		<testcase name="summed line quantity: 6+4 = 10 is allowed, 6+5 = 11 is 409 quantity_limit_exceeded" time="0.030616" classname="test"/>
+		<testcase name="update quantity to 1 -> 200" time="0.026297" classname="test"/>
+		<testcase name="update quantity to 10 -> 200" time="0.037795" classname="test"/>
+		<testcase name="update quantity to 0 -> 400" time="0.032801" classname="test"/>
+		<testcase name="update quantity to 11 -> 400" time="0.034926" classname="test"/>
+		<testcase name="updating a product that is not in the cart is 404 line_not_found" time="0.027040" classname="test"/>
+		<testcase name="removing a line recomputes totals; removing it twice is 404" time="0.039456" classname="test"/>
+		<testcase name="stock boundary: the only unit of p004 can be added, a second cannot" time="0.041425" classname="test"/>
+		<testcase name="a sold-out product (stock 0) cannot be added" time="0.019303" classname="test"/>
+		<testcase name="updating above available stock is 409 and leaves the line unchanged" time="0.025850" classname="test"/>
+		<testcase name="an unknown product is 404 product_not_found" time="0.032571" classname="test"/>
+		<testcase name="add item with missing product_id -> 400 validation_error" time="0.016139" classname="test"/>
+		<testcase name="add item with missing quantity -> 400 validation_error" time="0.040984" classname="test"/>
+		<testcase name="add item with numeric product_id -> 400 validation_error" time="0.034956" classname="test"/>
+		<testcase name="add item with empty product_id -> 400 validation_error" time="0.022472" classname="test"/>
+		<testcase name="add item with unknown field -> 400 validation_error" time="0.042347" classname="test"/>
+		<testcase name="add item with array body -> 400 validation_error" time="0.017640" classname="test"/>
+		<testcase name="add item with empty object -> 400 validation_error" time="0.036303" classname="test"/>
+		<testcase name="malformed JSON -> 400 invalid_json" time="0.036479" classname="test"/>
+		<testcase name="a checked-out cart rejects every modification with 409 cart_closed" time="0.045180" classname="test"/>
+	</testsuite>
+	<testsuite name="checkout" time="1.301757" disabled="0" errors="0" tests="17" failures="0" skipped="0" hostname="INJ-IN-LAP-168">
+		<testcase name="checkout creates a paid order and closes the cart" time="0.312876" classname="test"/>
+		<testcase name="checkout decrements stock by exactly the ordered quantities" time="0.067123" classname="test"/>
+		<testcase name="after the last unit is sold, nobody else can add it" time="0.092122" classname="test"/>
+		<testcase name="a missing Idempotency-Key is 400 and creates nothing" time="0.032712" classname="test"/>
+		<testcase name="retrying with the same key replays the same order (no second order, no second charge)" time="0.051178" classname="test"/>
+		<testcase name="reusing a key with a different body is 422 idempotency_key_reused" time="0.049871" classname="test"/>
+		<testcase name="a new key on an already checked-out cart is 409 cart_closed" time="0.035383" classname="test"/>
+		<testcase name="keys are scoped per user: the same key string from bob is a different request" time="0.041290" classname="test"/>
+		<testcase name="a non-final failure does not burn the key: 422 empty cart, then the same key succeeds" time="0.024479" classname="test"/>
+		<testcase name="concurrency: 8 simultaneous requests with one key produce exactly one order and one charge" time="0.235906" classname="test"/>
+		<testcase name="concurrency: two different keys on one cart at once -> one order, one 409" time="0.079822" classname="test"/>
+		<testcase name="concurrency: two buyers race for the last unit -> one order, stock never negative" time="0.045530" classname="test"/>
+		<testcase name="stock that ran out after adding to cart is 409 at checkout and nothing is charged" time="0.034436" classname="test"/>
+		<testcase name="a declined payment is 402, restores stock, reopens the cart, and is replayed for the same key" time="0.048436" classname="test"/>
+		<testcase name="the order uses the current price, not the price when the item was added" time="0.067764" classname="test"/>
+		<testcase name="an empty cart is 422 cart_empty" time="0.043679" classname="test"/>
+		<testcase name="invalid shipping addresses are 400 with details" time="0.032560" classname="test"/>
+	</testsuite>
+	<testsuite name="contract" time="2.520099" disabled="0" errors="0" tests="16" failures="5" skipped="0" hostname="INJ-IN-LAP-168">
+		<testcase name="listProducts: every documented response conforms to openapi.yaml" time="0.272896" classname="test"/>
+		<testcase name="getProduct: every documented response conforms to openapi.yaml" time="0.062038" classname="test"/>
+		<testcase name="createCart: every documented response conforms to openapi.yaml" time="0.118025" classname="test"/>
+		<testcase name="getCart: every documented response conforms to openapi.yaml" time="0.969115" classname="test" failure="GET /v1/carts/cart_0002: expected 404, got 200 {&amp;quot;id&amp;quot;:&amp;quot;cart_0002&amp;quot;,&amp;quot;status&amp;quot;:&amp;quot;open&amp;quot;,&amp;quot;lines&amp;quot;:[{&amp;quot;product_id&amp;quot;:&amp;quot;p007&amp;quot;,&amp;quot;name&amp;quot;:&amp;quot;Odd-Cent Gizmo&amp;quot;,&amp;quot;quantity&amp;quot;:3,&amp;quot;unit_price_cents&amp;quot;:1001,&amp;quot;line_total_cents&amp;quot;:3003},{&amp;quot;product_id&amp;quot;:&amp;quot;p002&amp;quot;,&amp;quot;name&amp;quot;:&amp;quot;USB-C Cable&amp;quot;,&amp;quot;quantity&amp;quot;:1,&amp;quot;unit_price_cents&amp;quot;:1299,&amp;quot;line_total_cents&amp;quot;:1299}],&amp;quot;coupon_code&amp;quot;:&amp;quot;SAVE10&amp;quot;,&amp;quot;totals&amp;quot;:{&amp;quot;subtotal_cents&amp;quot;:4302,&amp;quot;discount_cents&amp;quot;:430,&amp;quot;tax_cents&amp;quot;:319,&amp;quot;shipping_cents&amp;quot;:599,&amp;quot;total_cents&amp;quot;:4790}}">
+			<failure type="testCodeFailure" message="GET /v1/carts/cart_0002: expected 404, got 200 {&amp;quot;id&amp;quot;:&amp;quot;cart_0002&amp;quot;,&amp;quot;status&amp;quot;:&amp;quot;open&amp;quot;,&amp;quot;lines&amp;quot;:[{&amp;quot;product_id&amp;quot;:&amp;quot;p007&amp;quot;,&amp;quot;name&amp;quot;:&amp;quot;Odd-Cent Gizmo&amp;quot;,&amp;quot;quantity&amp;quot;:3,&amp;quot;unit_price_cents&amp;quot;:1001,&amp;quot;line_total_cents&amp;quot;:3003},{&amp;quot;product_id&amp;quot;:&amp;quot;p002&amp;quot;,&amp;quot;name&amp;quot;:&amp;quot;USB-C Cable&amp;quot;,&amp;quot;quantity&amp;quot;:1,&amp;quot;unit_price_cents&amp;quot;:1299,&amp;quot;line_total_cents&amp;quot;:1299}],&amp;quot;coupon_code&amp;quot;:&amp;quot;SAVE10&amp;quot;,&amp;quot;totals&amp;quot;:{&amp;quot;subtotal_cents&amp;quot;:4302,&amp;quot;discount_cents&amp;quot;:430,&amp;quot;tax_cents&amp;quot;:319,&amp;quot;shipping_cents&amp;quot;:599,&amp;quot;total_cents&amp;quot;:4790}}">
+[Error [ERR_TEST_FAILURE]: GET /v1/carts/cart_0002: expected 404, got 200 {"id":"cart_0002","status":"open","lines":[{"product_id":"p007","name":"Odd-Cent Gizmo","quantity":3,"unit_price_cents":1001,"line_total_cents":3003},{"product_id":"p002","name":"USB-C Cable","quantity":1,"unit_price_cents":1299,"line_total_cents":1299}],"coupon_code":"SAVE10","totals":{"subtotal_cents":4302,"discount_cents":430,"tax_cents":319,"shipping_cents":599,"total_cents":4790}}] {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: AssertionError [ERR_ASSERTION]: GET /v1/carts/cart_0002: expected 404, got 200 {"id":"cart_0002","status":"open","lines":[{"product_id":"p007","name":"Odd-Cent Gizmo","quantity":3,"unit_price_cents":1001,"line_total_cents":3003},{"product_id":"p002","name":"USB-C Cable","quantity":1,"unit_price_cents":1299,"line_total_cents":1299}],"coupon_code":"SAVE10","totals":{"subtotal_cents":4302,"discount_cents":430,"tax_cents":319,"shipping_cents":599,"total_cents":4790}}
+      at runTour (file:///C:/code%20playground/resume_folder/api-regression-suite/tests/contract.test.js:155:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+      at async TestContext.&lt;anonymous> (file:///C:/code%20playground/resume_folder/api-regression-suite/tests/helpers/harness.js:127:11)
+      at async Test.run (node:internal/test_runner/test:790:9)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:517:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 404,
+    operator: 'strictEqual'
+  }
+}
+			</failure>
+		</testcase>
+		<testcase name="addCartItem: every documented response conforms to openapi.yaml" time="0.165651" classname="test" failure="POST /v1/carts/cart_0001/items: expected 404, got 201 {&amp;quot;id&amp;quot;:&amp;quot;cart_0001&amp;quot;,&amp;quot;status&amp;quot;:&amp;quot;open&amp;quot;,&amp;quot;lines&amp;quot;:[{&amp;quot;product_id&amp;quot;:&amp;quot;p007&amp;quot;,&amp;quot;name&amp;quot;:&amp;quot;Odd-Cent Gizmo&amp;quot;,&amp;quot;quantity&amp;quot;:3,&amp;quot;unit_price_cents&amp;quot;:1001,&amp;quot;line_total_cents&amp;quot;:3003},{&amp;quot;product_id&amp;quot;:&amp;quot;p001&amp;quot;,&amp;quot;name&amp;quot;:&amp;quot;Mechanical Keyboard&amp;quot;,&amp;quot;quantity&amp;quot;:1,&amp;quot;unit_price_cents&amp;quot;:8999,&amp;quot;line_total_cents&amp;quot;:8999}],&amp;quot;coupon_code&amp;quot;:null,&amp;quot;totals&amp;quot;:{&amp;quot;subtotal_cents&amp;quot;:12002,&amp;quot;discount_cents&amp;quot;:0,&amp;quot;tax_cents&amp;quot;:990,&amp;quot;shipping_cents&amp;quot;:0,&amp;quot;total_cents&amp;quot;:12992}}">
+			<failure type="testCodeFailure" message="POST /v1/carts/cart_0001/items: expected 404, got 201 {&amp;quot;id&amp;quot;:&amp;quot;cart_0001&amp;quot;,&amp;quot;status&amp;quot;:&amp;quot;open&amp;quot;,&amp;quot;lines&amp;quot;:[{&amp;quot;product_id&amp;quot;:&amp;quot;p007&amp;quot;,&amp;quot;name&amp;quot;:&amp;quot;Odd-Cent Gizmo&amp;quot;,&amp;quot;quantity&amp;quot;:3,&amp;quot;unit_price_cents&amp;quot;:1001,&amp;quot;line_total_cents&amp;quot;:3003},{&amp;quot;product_id&amp;quot;:&amp;quot;p001&amp;quot;,&amp;quot;name&amp;quot;:&amp;quot;Mechanical Keyboard&amp;quot;,&amp;quot;quantity&amp;quot;:1,&amp;quot;unit_price_cents&amp;quot;:8999,&amp;quot;line_total_cents&amp;quot;:8999}],&amp;quot;coupon_code&amp;quot;:null,&amp;quot;totals&amp;quot;:{&amp;quot;subtotal_cents&amp;quot;:12002,&amp;quot;discount_cents&amp;quot;:0,&amp;quot;tax_cents&amp;quot;:990,&amp;quot;shipping_cents&amp;quot;:0,&amp;quot;total_cents&amp;quot;:12992}}">
+[Error [ERR_TEST_FAILURE]: POST /v1/carts/cart_0001/items: expected 404, got 201 {"id":"cart_0001","status":"open","lines":[{"product_id":"p007","name":"Odd-Cent Gizmo","quantity":3,"unit_price_cents":1001,"line_total_cents":3003},{"product_id":"p001","name":"Mechanical Keyboard","quantity":1,"unit_price_cents":8999,"line_total_cents":8999}],"coupon_code":null,"totals":{"subtotal_cents":12002,"discount_cents":0,"tax_cents":990,"shipping_cents":0,"total_cents":12992}}] {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: AssertionError [ERR_ASSERTION]: POST /v1/carts/cart_0001/items: expected 404, got 201 {"id":"cart_0001","status":"open","lines":[{"product_id":"p007","name":"Odd-Cent Gizmo","quantity":3,"unit_price_cents":1001,"line_total_cents":3003},{"product_id":"p001","name":"Mechanical Keyboard","quantity":1,"unit_price_cents":8999,"line_total_cents":8999}],"coupon_code":null,"totals":{"subtotal_cents":12002,"discount_cents":0,"tax_cents":990,"shipping_cents":0,"total_cents":12992}}
+      at runTour (file:///C:/code%20playground/resume_folder/api-regression-suite/tests/contract.test.js:155:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+      at async TestContext.&lt;anonymous> (file:///C:/code%20playground/resume_folder/api-regression-suite/tests/helpers/harness.js:127:11)
+      at async Test.run (node:internal/test_runner/test:790:9)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:517:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 404,
+    operator: 'strictEqual'
+  }
+}
+			</failure>
+		</testcase>
+		<testcase name="updateCartItem: every documented response conforms to openapi.yaml" time="0.075337" classname="test"/>
+		<testcase name="removeCartItem: every documented response conforms to openapi.yaml" time="0.067771" classname="test"/>
+		<testcase name="applyCoupon: every documented response conforms to openapi.yaml" time="0.079945" classname="test"/>
+		<testcase name="removeCoupon: every documented response conforms to openapi.yaml" time="0.081797" classname="test"/>
+		<testcase name="checkout: every documented response conforms to openapi.yaml" time="0.128338" classname="test" failure="POST /v1/carts/cart_0004/checkout: expected 404, got 201 {&amp;quot;id&amp;quot;:&amp;quot;ord_0003&amp;quot;,&amp;quot;cart_id&amp;quot;:&amp;quot;cart_0004&amp;quot;,&amp;quot;status&amp;quot;:&amp;quot;paid&amp;quot;,&amp;quot;lines&amp;quot;:[{&amp;quot;product_id&amp;quot;:&amp;quot;p002&amp;quot;,&amp;quot;name&amp;quot;:&amp;quot;USB-C Cable&amp;quot;,&amp;quot;quantity&amp;quot;:1,&amp;quot;unit_price_cents&amp;quot;:1299,&amp;quot;line_total_cents&amp;quot;:1299}],&amp;quot;coupon_code&amp;quot;:null,&amp;quot;totals&amp;quot;:{&amp;quot;subtotal_cents&amp;quot;:1299,&amp;quot;discount_cents&amp;quot;:0,&amp;quot;tax_cents&amp;quot;:107,&amp;quot;shipping_cents&amp;quot;:599,&amp;quot;total_cents&amp;quot;:2005},&amp;quot;shipping_address&amp;quot;:{&amp;quot;line1&amp;quot;:&amp;quot;1 Main St&amp;quot;,&amp;quot;city&amp;quot;:&amp;quot;Springfield&amp;quot;,&amp;quot;postal_code&amp;quot;:&amp;quot;12345&amp;quot;,&amp;quot;country&amp;quot;:&amp;quot;US&amp;quot;},&amp;quot;created_at&amp;quot;:&amp;quot;2026-06-01T12:00:00.000Z&amp;quot;}">
+			<failure type="testCodeFailure" message="POST /v1/carts/cart_0004/checkout: expected 404, got 201 {&amp;quot;id&amp;quot;:&amp;quot;ord_0003&amp;quot;,&amp;quot;cart_id&amp;quot;:&amp;quot;cart_0004&amp;quot;,&amp;quot;status&amp;quot;:&amp;quot;paid&amp;quot;,&amp;quot;lines&amp;quot;:[{&amp;quot;product_id&amp;quot;:&amp;quot;p002&amp;quot;,&amp;quot;name&amp;quot;:&amp;quot;USB-C Cable&amp;quot;,&amp;quot;quantity&amp;quot;:1,&amp;quot;unit_price_cents&amp;quot;:1299,&amp;quot;line_total_cents&amp;quot;:1299}],&amp;quot;coupon_code&amp;quot;:null,&amp;quot;totals&amp;quot;:{&amp;quot;subtotal_cents&amp;quot;:1299,&amp;quot;discount_cents&amp;quot;:0,&amp;quot;tax_cents&amp;quot;:107,&amp;quot;shipping_cents&amp;quot;:599,&amp;quot;total_cents&amp;quot;:2005},&amp;quot;shipping_address&amp;quot;:{&amp;quot;line1&amp;quot;:&amp;quot;1 Main St&amp;quot;,&amp;quot;city&amp;quot;:&amp;quot;Springfield&amp;quot;,&amp;quot;postal_code&amp;quot;:&amp;quot;12345&amp;quot;,&amp;quot;country&amp;quot;:&amp;quot;US&amp;quot;},&amp;quot;created_at&amp;quot;:&amp;quot;2026-06-01T12:00:00.000Z&amp;quot;}">
+[Error [ERR_TEST_FAILURE]: POST /v1/carts/cart_0004/checkout: expected 404, got 201 {"id":"ord_0003","cart_id":"cart_0004","status":"paid","lines":[{"product_id":"p002","name":"USB-C Cable","quantity":1,"unit_price_cents":1299,"line_total_cents":1299}],"coupon_code":null,"totals":{"subtotal_cents":1299,"discount_cents":0,"tax_cents":107,"shipping_cents":599,"total_cents":2005},"shipping_address":{"line1":"1 Main St","city":"Springfield","postal_code":"12345","country":"US"},"created_at":"2026-06-01T12:00:00.000Z"}] {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: AssertionError [ERR_ASSERTION]: POST /v1/carts/cart_0004/checkout: expected 404, got 201 {"id":"ord_0003","cart_id":"cart_0004","status":"paid","lines":[{"product_id":"p002","name":"USB-C Cable","quantity":1,"unit_price_cents":1299,"line_total_cents":1299}],"coupon_code":null,"totals":{"subtotal_cents":1299,"discount_cents":0,"tax_cents":107,"shipping_cents":599,"total_cents":2005},"shipping_address":{"line1":"1 Main St","city":"Springfield","postal_code":"12345","country":"US"},"created_at":"2026-06-01T12:00:00.000Z"}
+      at runTour (file:///C:/code%20playground/resume_folder/api-regression-suite/tests/contract.test.js:155:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+      at async TestContext.&lt;anonymous> (file:///C:/code%20playground/resume_folder/api-regression-suite/tests/helpers/harness.js:127:11)
+      at async Test.run (node:internal/test_runner/test:790:9)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:517:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 404,
+    operator: 'strictEqual'
+  }
+}
+			</failure>
+		</testcase>
+		<testcase name="listOrders: every documented response conforms to openapi.yaml" time="0.062893" classname="test"/>
+		<testcase name="getOrder: every documented response conforms to openapi.yaml" time="0.113261" classname="test"/>
+		<testcase name="adminUpdateProduct: every documented response conforms to openapi.yaml" time="0.082416" classname="test"/>
+		<testcase name="setup requests made by the tours also conform (no undocumented statuses)" time="0.085749" classname="test" failure="GET /v1/carts/cart_0003: expected 404, got 200 {&amp;quot;id&amp;quot;:&amp;quot;cart_0003&amp;quot;,&amp;quot;status&amp;quot;:&amp;quot;open&amp;quot;,&amp;quot;lines&amp;quot;:[{&amp;quot;product_id&amp;quot;:&amp;quot;p007&amp;quot;,&amp;quot;name&amp;quot;:&amp;quot;Odd-Cent Gizmo&amp;quot;,&amp;quot;quantity&amp;quot;:3,&amp;quot;unit_price_cents&amp;quot;:1001,&amp;quot;line_total_cents&amp;quot;:3003},{&amp;quot;product_id&amp;quot;:&amp;quot;p002&amp;quot;,&amp;quot;name&amp;quot;:&amp;quot;USB-C Cable&amp;quot;,&amp;quot;quantity&amp;quot;:1,&amp;quot;unit_price_cents&amp;quot;:1299,&amp;quot;line_total_cents&amp;quot;:1299}],&amp;quot;coupon_code&amp;quot;:&amp;quot;SAVE10&amp;quot;,&amp;quot;totals&amp;quot;:{&amp;quot;subtotal_cents&amp;quot;:4302,&amp;quot;discount_cents&amp;quot;:430,&amp;quot;tax_cents&amp;quot;:319,&amp;quot;shipping_cents&amp;quot;:599,&amp;quot;total_cents&amp;quot;:4790}}">
+			<failure type="testCodeFailure" message="GET /v1/carts/cart_0003: expected 404, got 200 {&amp;quot;id&amp;quot;:&amp;quot;cart_0003&amp;quot;,&amp;quot;status&amp;quot;:&amp;quot;open&amp;quot;,&amp;quot;lines&amp;quot;:[{&amp;quot;product_id&amp;quot;:&amp;quot;p007&amp;quot;,&amp;quot;name&amp;quot;:&amp;quot;Odd-Cent Gizmo&amp;quot;,&amp;quot;quantity&amp;quot;:3,&amp;quot;unit_price_cents&amp;quot;:1001,&amp;quot;line_total_cents&amp;quot;:3003},{&amp;quot;product_id&amp;quot;:&amp;quot;p002&amp;quot;,&amp;quot;name&amp;quot;:&amp;quot;USB-C Cable&amp;quot;,&amp;quot;quantity&amp;quot;:1,&amp;quot;unit_price_cents&amp;quot;:1299,&amp;quot;line_total_cents&amp;quot;:1299}],&amp;quot;coupon_code&amp;quot;:&amp;quot;SAVE10&amp;quot;,&amp;quot;totals&amp;quot;:{&amp;quot;subtotal_cents&amp;quot;:4302,&amp;quot;discount_cents&amp;quot;:430,&amp;quot;tax_cents&amp;quot;:319,&amp;quot;shipping_cents&amp;quot;:599,&amp;quot;total_cents&amp;quot;:4790}}">
+[Error [ERR_TEST_FAILURE]: GET /v1/carts/cart_0003: expected 404, got 200 {"id":"cart_0003","status":"open","lines":[{"product_id":"p007","name":"Odd-Cent Gizmo","quantity":3,"unit_price_cents":1001,"line_total_cents":3003},{"product_id":"p002","name":"USB-C Cable","quantity":1,"unit_price_cents":1299,"line_total_cents":1299}],"coupon_code":"SAVE10","totals":{"subtotal_cents":4302,"discount_cents":430,"tax_cents":319,"shipping_cents":599,"total_cents":4790}}] {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: AssertionError [ERR_ASSERTION]: GET /v1/carts/cart_0003: expected 404, got 200 {"id":"cart_0003","status":"open","lines":[{"product_id":"p007","name":"Odd-Cent Gizmo","quantity":3,"unit_price_cents":1001,"line_total_cents":3003},{"product_id":"p002","name":"USB-C Cable","quantity":1,"unit_price_cents":1299,"line_total_cents":1299}],"coupon_code":"SAVE10","totals":{"subtotal_cents":4302,"discount_cents":430,"tax_cents":319,"shipping_cents":599,"total_cents":4790}}
+      at runTour (file:///C:/code%20playground/resume_folder/api-regression-suite/tests/contract.test.js:155:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+      at async file:///C:/code%20playground/resume_folder/api-regression-suite/tests/contract.test.js:169:44
+      at async TestContext.&lt;anonymous> (file:///C:/code%20playground/resume_folder/api-regression-suite/tests/helpers/harness.js:127:11)
+      at async Test.run (node:internal/test_runner/test:790:9)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:517:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 404,
+    operator: 'strictEqual'
+  }
+}
+			</failure>
+		</testcase>
+		<testcase name="the tours cover 100% of documented (operation, status) pairs" time="0.130123" classname="test" failure="GET /v1/carts/cart_0002: expected 404, got 200 {&amp;quot;id&amp;quot;:&amp;quot;cart_0002&amp;quot;,&amp;quot;status&amp;quot;:&amp;quot;open&amp;quot;,&amp;quot;lines&amp;quot;:[{&amp;quot;product_id&amp;quot;:&amp;quot;p007&amp;quot;,&amp;quot;name&amp;quot;:&amp;quot;Odd-Cent Gizmo&amp;quot;,&amp;quot;quantity&amp;quot;:3,&amp;quot;unit_price_cents&amp;quot;:1001,&amp;quot;line_total_cents&amp;quot;:3003},{&amp;quot;product_id&amp;quot;:&amp;quot;p002&amp;quot;,&amp;quot;name&amp;quot;:&amp;quot;USB-C Cable&amp;quot;,&amp;quot;quantity&amp;quot;:1,&amp;quot;unit_price_cents&amp;quot;:1299,&amp;quot;line_total_cents&amp;quot;:1299}],&amp;quot;coupon_code&amp;quot;:&amp;quot;SAVE10&amp;quot;,&amp;quot;totals&amp;quot;:{&amp;quot;subtotal_cents&amp;quot;:4302,&amp;quot;discount_cents&amp;quot;:430,&amp;quot;tax_cents&amp;quot;:319,&amp;quot;shipping_cents&amp;quot;:599,&amp;quot;total_cents&amp;quot;:4790}}">
+			<failure type="testCodeFailure" message="GET /v1/carts/cart_0002: expected 404, got 200 {&amp;quot;id&amp;quot;:&amp;quot;cart_0002&amp;quot;,&amp;quot;status&amp;quot;:&amp;quot;open&amp;quot;,&amp;quot;lines&amp;quot;:[{&amp;quot;product_id&amp;quot;:&amp;quot;p007&amp;quot;,&amp;quot;name&amp;quot;:&amp;quot;Odd-Cent Gizmo&amp;quot;,&amp;quot;quantity&amp;quot;:3,&amp;quot;unit_price_cents&amp;quot;:1001,&amp;quot;line_total_cents&amp;quot;:3003},{&amp;quot;product_id&amp;quot;:&amp;quot;p002&amp;quot;,&amp;quot;name&amp;quot;:&amp;quot;USB-C Cable&amp;quot;,&amp;quot;quantity&amp;quot;:1,&amp;quot;unit_price_cents&amp;quot;:1299,&amp;quot;line_total_cents&amp;quot;:1299}],&amp;quot;coupon_code&amp;quot;:&amp;quot;SAVE10&amp;quot;,&amp;quot;totals&amp;quot;:{&amp;quot;subtotal_cents&amp;quot;:4302,&amp;quot;discount_cents&amp;quot;:430,&amp;quot;tax_cents&amp;quot;:319,&amp;quot;shipping_cents&amp;quot;:599,&amp;quot;total_cents&amp;quot;:4790}}">
+[Error [ERR_TEST_FAILURE]: GET /v1/carts/cart_0002: expected 404, got 200 {"id":"cart_0002","status":"open","lines":[{"product_id":"p007","name":"Odd-Cent Gizmo","quantity":3,"unit_price_cents":1001,"line_total_cents":3003},{"product_id":"p002","name":"USB-C Cable","quantity":1,"unit_price_cents":1299,"line_total_cents":1299}],"coupon_code":"SAVE10","totals":{"subtotal_cents":4302,"discount_cents":430,"tax_cents":319,"shipping_cents":599,"total_cents":4790}}] {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: AssertionError [ERR_ASSERTION]: GET /v1/carts/cart_0002: expected 404, got 200 {"id":"cart_0002","status":"open","lines":[{"product_id":"p007","name":"Odd-Cent Gizmo","quantity":3,"unit_price_cents":1001,"line_total_cents":3003},{"product_id":"p002","name":"USB-C Cable","quantity":1,"unit_price_cents":1299,"line_total_cents":1299}],"coupon_code":"SAVE10","totals":{"subtotal_cents":4302,"discount_cents":430,"tax_cents":319,"shipping_cents":599,"total_cents":4790}}
+      at runTour (file:///C:/code%20playground/resume_folder/api-regression-suite/tests/contract.test.js:155:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+      at async TestContext.&lt;anonymous> (file:///C:/code%20playground/resume_folder/api-regression-suite/tests/contract.test.js:179:26)
+      at async Test.run (node:internal/test_runner/test:790:9)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:517:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 404,
+    operator: 'strictEqual'
+  }
+}
+			</failure>
+		</testcase>
+		<testcase name="unknown routes return the standard Error shape" time="0.020237" classname="test"/>
+	</testsuite>
+	<testsuite name="coupons" time="1.191145" disabled="0" errors="0" tests="16" failures="0" skipped="0" hostname="INJ-IN-LAP-168">
+		<testcase name="SAVE10 takes 10% off, rounded down to the cent (8999 -> 899)" time="0.492488" classname="test"/>
+		<testcase name="coupon codes are case-insensitive" time="0.056229" classname="test"/>
+		<testcase name="FIVEOFF takes a fixed 500 cents off" time="0.037586" classname="test"/>
+		<testcase name="FIVEOFF minimum subtotal edge: 1999 -> 422, 2000 -> 200" time="0.067581" classname="test"/>
+		<testcase name="a fixed coupon stops applying when the subtotal drops below its minimum" time="0.090755" classname="test"/>
+		<testcase name="SAVE10 applied 1 ms before expiry -> 200" time="0.028676" classname="test"/>
+		<testcase name="SAVE10 applied exactly at expiry -> 422" time="0.033967" classname="test"/>
+		<testcase name="SAVE10 applied 1 ms after expiry -> 422" time="0.027231" classname="test"/>
+		<testcase name="a coupon that expires between apply and checkout is rejected at checkout" time="0.048843" classname="test"/>
+		<testcase name="checkout 1 ms before expiry keeps the discount" time="0.040408" classname="test"/>
+		<testcase name="an already-expired coupon (SPRING25) is 422 coupon_expired" time="0.024588" classname="test"/>
+		<testcase name="an unknown coupon is 404 coupon_not_found" time="0.049141" classname="test"/>
+		<testcase name="applying the same coupon twice is 409 and the discount is not doubled" time="0.043302" classname="test"/>
+		<testcase name="a second, different coupon is also 409 (one coupon per cart)" time="0.041285" classname="test"/>
+		<testcase name="removing the coupon restores full price; removing again is 404" time="0.037099" classname="test"/>
+		<testcase name="a percent discount is recomputed when the cart changes" time="0.065877" classname="test"/>
+	</testsuite>
+	<testsuite name="e2e" time="0.869655" disabled="0" errors="0" tests="4" failures="0" skipped="0" hostname="INJ-IN-LAP-168">
+		<testcase name="browse -> cart -> edit -> coupon -> checkout -> order history (golden totals)" time="0.571155" classname="test"/>
+		<testcase name="two shoppers in parallel do not see or affect each other" time="0.085172" classname="test"/>
+		<testcase name="order history paginates: 3 orders with limit 2 -> pages of 2 and 1" time="0.090879" classname="test"/>
+		<testcase name="a declined card, then a good card, ends with exactly one paid order" time="0.116458" classname="test"/>
+	</testsuite>
+	<testsuite name="money" time="1.815306" disabled="0" errors="0" tests="16" failures="0" skipped="0" hostname="INJ-IN-LAP-168">
+		<testcase name="tax on 1 cents is 0 (8.25%, half-up)" time="0.369081" classname="test"/>
+		<testcase name="tax on 6 cents is 0 (8.25%, half-up)" time="0.051358" classname="test"/>
+		<testcase name="tax on 7 cents is 1 (8.25%, half-up)" time="0.040705" classname="test"/>
+		<testcase name="tax on 200 cents is 17 (8.25%, half-up)" time="0.042868" classname="test"/>
+		<testcase name="tax on 999 cents is 82 (8.25%, half-up)" time="0.040371" classname="test"/>
+		<testcase name="tax on 1000 cents is 83 (8.25%, half-up)" time="0.095050" classname="test"/>
+		<testcase name="tax on 1001 cents is 83 (8.25%, half-up)" time="0.055207" classname="test"/>
+		<testcase name="tax on 1212 cents is 100 (8.25%, half-up)" time="0.031903" classname="test"/>
+		<testcase name="every product at quantities 1, 3 and 7 yields integer, self-consistent totals" time="0.830034" classname="test"/>
+		<testcase name="golden cart: Odd-Cent Gizmo (1001) x1 totals 1683" time="0.024835" classname="test"/>
+		<testcase name="tax is charged on the discounted amount (8999 - 899 = 8100 -> tax 668)" time="0.027464" classname="test"/>
+		<testcase name="fixed coupon: tax on 1299*2 - 500 = 2098 is 173" time="0.025894" classname="test"/>
+		<testcase name="shipping edge: subtotal 4999 -> shipping 599, total 6010" time="0.024776" classname="test"/>
+		<testcase name="shipping edge: subtotal 5000 -> shipping 0, total 5413" time="0.033111" classname="test"/>
+		<testcase name="free-shipping threshold uses the discounted subtotal (5500 - 550 = 4950 pays shipping)" time="0.067865" classname="test"/>
+		<testcase name="the order charges exactly what the cart showed (3 x 1001 with SAVE10 = 3525)" time="0.048677" classname="test"/>
+	</testsuite>
+	<testsuite name="products" time="0.853639" disabled="0" errors="0" tests="13" failures="0" skipped="0" hostname="INJ-IN-LAP-168">
+		<testcase name="GET /products/{id} returns the seeded product" time="0.172733" classname="test"/>
+		<testcase name="GET /products/{id} for an unknown id is 404 product_not_found" time="0.052731" classname="test"/>
+		<testcase name="default page is 20 items, sorted by id, with next_offset 20" time="0.066054" classname="test"/>
+		<testcase name="last partial page has the final 3 items and next_offset null" time="0.087482" classname="test"/>
+		<testcase name="walking every page with limit=1 returns each product exactly once" time="0.166979" classname="test"/>
+		<testcase name="walking every page with limit=5 returns each product exactly once" time="0.035881" classname="test"/>
+		<testcase name="walking every page with limit=7 returns each product exactly once" time="0.081184" classname="test"/>
+		<testcase name="walking every page with limit=22 returns each product exactly once" time="0.023475" classname="test"/>
+		<testcase name="walking every page with limit=23 returns each product exactly once" time="0.013100" classname="test"/>
+		<testcase name="walking every page with limit=50 returns each product exactly once" time="0.023547" classname="test"/>
+		<testcase name="offset at and beyond the end returns an empty page" time="0.020320" classname="test"/>
+		<testcase name="limit boundaries: 1 and 50 accepted; 0, 51, -1, 1.5, abc rejected with 400" time="0.078317" classname="test"/>
+		<testcase name="offset boundaries: 0 accepted; -1 and x rejected with 400" time="0.027504" classname="test"/>
+	</testsuite>
+	<!-- tests 119 -->
+	<!-- suites 8 -->
+	<!-- pass 111 -->
+	<!-- fail 8 -->
+	<!-- cancelled 0 -->
+	<!-- skipped 0 -->
+	<!-- todo 0 -->
+	<!-- duration_ms 7307.7304 -->
+</testsuites>

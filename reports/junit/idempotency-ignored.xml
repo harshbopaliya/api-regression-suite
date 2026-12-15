@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+	<testsuite name="auth" time="1.372023" disabled="0" errors="0" tests="8" failures="0" skipped="0" hostname="INJ-IN-LAP-168">
+		<testcase name="every protected endpoint is 401 without a token" time="1.008468" classname="test"/>
+		<testcase name="malformed or unknown Authorization headers are 401" time="0.048508" classname="test"/>
+		<testcase name="BOLA: bob cannot read alice's cart (404, same body as a missing cart)" time="0.035160" classname="test"/>
+		<testcase name="BOLA: bob cannot modify alice's cart in any way, and it is unchanged afterwards" time="0.134268" classname="test"/>
+		<testcase name="BOLA: bob cannot check out alice's cart" time="0.038557" classname="test"/>
+		<testcase name="BOLA: bob cannot read alice's order, and his order list is empty" time="0.053236" classname="test"/>
+		<testcase name="a customer cannot use the admin API (403) and nothing changes" time="0.024582" classname="test"/>
+		<testcase name="an admin can update price and stock" time="0.025950" classname="test"/>
+	</testsuite>
+	<testsuite name="cart" time="1.414032" disabled="0" errors="0" tests="29" failures="0" skipped="0" hostname="INJ-IN-LAP-168">
+		<testcase name="a new cart is empty, open and has zero totals" time="0.226874" classname="test"/>
+		<testcase name="adding an item creates a line priced from the catalogue" time="0.112635" classname="test"/>
+		<testcase name="adding the same product again sums the quantity on one line" time="0.054166" classname="test"/>
+		<testcase name="add quantity 1 -> 201" time="0.023992" classname="test"/>
+		<testcase name="add quantity 10 -> 201" time="0.048758" classname="test"/>
+		<testcase name="add quantity 0 -> 400" time="0.068016" classname="test"/>
+		<testcase name="add quantity 11 -> 400" time="0.041256" classname="test"/>
+		<testcase name="add quantity -1 -> 400" time="0.035495" classname="test"/>
+		<testcase name="non-integer quantities (1.5, &amp;quot;2&amp;quot;, null, true) are 400, not coerced" time="0.063393" classname="test"/>
+		<testcase name="summed line quantity: 6+4 = 10 is allowed, 6+5 = 11 is 409 quantity_limit_exceeded" time="0.032551" classname="test"/>
+		<testcase name="update quantity to 1 -> 200" time="0.051478" classname="test"/>
+		<testcase name="update quantity to 10 -> 200" time="0.034244" classname="test"/>
+		<testcase name="update quantity to 0 -> 400" time="0.032358" classname="test"/>
+		<testcase name="update quantity to 11 -> 400" time="0.080179" classname="test"/>
+		<testcase name="updating a product that is not in the cart is 404 line_not_found" time="0.026536" classname="test"/>
+		<testcase name="removing a line recomputes totals; removing it twice is 404" time="0.033948" classname="test"/>
+		<testcase name="stock boundary: the only unit of p004 can be added, a second cannot" time="0.064135" classname="test"/>
+		<testcase name="a sold-out product (stock 0) cannot be added" time="0.027180" classname="test"/>
+		<testcase name="updating above available stock is 409 and leaves the line unchanged" time="0.060065" classname="test"/>
+		<testcase name="an unknown product is 404 product_not_found" time="0.018347" classname="test"/>
+		<testcase name="add item with missing product_id -> 400 validation_error" time="0.018305" classname="test"/>
+		<testcase name="add item with missing quantity -> 400 validation_error" time="0.031530" classname="test"/>
+		<testcase name="add item with numeric product_id -> 400 validation_error" time="0.020196" classname="test"/>
+		<testcase name="add item with empty product_id -> 400 validation_error" time="0.016151" classname="test"/>
+		<testcase name="add item with unknown field -> 400 validation_error" time="0.054322" classname="test"/>
+		<testcase name="add item with array body -> 400 validation_error" time="0.017816" classname="test"/>
+		<testcase name="add item with empty object -> 400 validation_error" time="0.018914" classname="test"/>
+		<testcase name="malformed JSON -> 400 invalid_json" time="0.024230" classname="test"/>
+		<testcase name="a checked-out cart rejects every modification with 409 cart_closed" time="0.068734" classname="test"/>
+	</testsuite>
+	<testsuite name="checkout" time="1.565533" disabled="0" errors="0" tests="17" failures="4" skipped="0" hostname="INJ-IN-LAP-168">
+		<testcase name="checkout creates a paid order and closes the cart" time="0.637208" classname="test"/>
+		<testcase name="checkout decrements stock by exactly the ordered quantities" time="0.144637" classname="test"/>
+		<testcase name="after the last unit is sold, nobody else can add it" time="0.039139" classname="test"/>
+		<testcase name="a missing Idempotency-Key is 400 and creates nothing" time="0.058341" classname="test"/>
+		<testcase name="retrying with the same key replays the same order (no second order, no second charge)" time="0.049703" classname="test" failure="Expected values to be strictly equal:409 !== 201">
+			<failure type="testCodeFailure" message="Expected values to be strictly equal:409 !== 201">
+[Error [ERR_TEST_FAILURE]: Expected values to be strictly equal:
+
+409 !== 201
+] {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  409 !== 201
+  
+      at file:///C:/code%20playground/resume_folder/api-regression-suite/tests/checkout.test.js:47:12
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+      at async TestContext.&lt;anonymous> (file:///C:/code%20playground/resume_folder/api-regression-suite/tests/helpers/harness.js:127:11)
+      at async Test.run (node:internal/test_runner/test:790:9)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:517:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 409,
+    expected: 201,
+    operator: 'strictEqual'
+  }
+}
+			</failure>
+		</testcase>
+		<testcase name="reusing a key with a different body is 422 idempotency_key_reused" time="0.063131" classname="test" failure="Expected values to be strictly equal:409 !== 422">
+			<failure type="testCodeFailure" message="Expected values to be strictly equal:409 !== 422">
+[Error [ERR_TEST_FAILURE]: Expected values to be strictly equal:
+
+409 !== 422
+] {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  409 !== 422
+  
+      at file:///C:/code%20playground/resume_folder/api-regression-suite/tests/checkout.test.js:59:12
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+      at async TestContext.&lt;anonymous> (file:///C:/code%20playground/resume_folder/api-regression-suite/tests/helpers/harness.js:127:11)
+      at async Test.run (node:internal/test_runner/test:790:9)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:517:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 409,
+    expected: 422,
+    operator: 'strictEqual'
+  }
+}
+			</failure>
+		</testcase>
+		<testcase name="a new key on an already checked-out cart is 409 cart_closed" time="0.032933" classname="test"/>
+		<testcase name="keys are scoped per user: the same key string from bob is a different request" time="0.048690" classname="test"/>
+		<testcase name="a non-final failure does not burn the key: 422 empty cart, then the same key succeeds" time="0.042517" classname="test"/>
+		<testcase name="concurrency: 8 simultaneous requests with one key produce exactly one order and one charge" time="0.083930" classname="test" failure="Expected values to be strictly equal:+ actual - expected+ 'cart_closed'- 'request_in_progress'">
+			<failure type="testCodeFailure" message="Expected values to be strictly equal:+ actual - expected+ 'cart_closed'- 'request_in_progress'">
+[Error [ERR_TEST_FAILURE]: Expected values to be strictly equal:
++ actual - expected
+
++ 'cart_closed'
+- 'request_in_progress'] {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'cart_closed'
+  - 'request_in_progress'
+      at file:///C:/code%20playground/resume_folder/api-regression-suite/tests/checkout.test.js:96:14
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+      at async TestContext.&lt;anonymous> (file:///C:/code%20playground/resume_folder/api-regression-suite/tests/helpers/harness.js:127:11)
+      at async Test.run (node:internal/test_runner/test:790:9)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:517:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'cart_closed',
+    expected: 'request_in_progress',
+    operator: 'strictEqual'
+  }
+}
+			</failure>
+		</testcase>
+		<testcase name="concurrency: two different keys on one cart at once -> one order, one 409" time="0.068198" classname="test"/>
+		<testcase name="concurrency: two buyers race for the last unit -> one order, stock never negative" time="0.079030" classname="test"/>
+		<testcase name="stock that ran out after adding to cart is 409 at checkout and nothing is charged" time="0.032104" classname="test"/>
+		<testcase name="a declined payment is 402, restores stock, reopens the cart, and is replayed for the same key" time="0.044454" classname="test" failure="Expected values to be strictly equal:2 !== 1">
+			<failure type="testCodeFailure" message="Expected values to be strictly equal:2 !== 1">
+[Error [ERR_TEST_FAILURE]: Expected values to be strictly equal:
+
+2 !== 1
+] {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  2 !== 1
+  
+      at file:///C:/code%20playground/resume_folder/api-regression-suite/tests/checkout.test.js:140:12
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+      at async TestContext.&lt;anonymous> (file:///C:/code%20playground/resume_folder/api-regression-suite/tests/helpers/harness.js:127:11)
+      at async Test.run (node:internal/test_runner/test:790:9)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:517:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 1,
+    operator: 'strictEqual'
+  }
+}
+			</failure>
+		</testcase>
+		<testcase name="the order uses the current price, not the price when the item was added" time="0.053400" classname="test"/>
+		<testcase name="an empty cart is 422 cart_empty" time="0.031654" classname="test"/>
+		<testcase name="invalid shipping addresses are 400 with details" time="0.040439" classname="test"/>
+	</testsuite>
+	<testsuite name="contract" time="2.180264" disabled="0" errors="0" tests="16" failures="3" skipped="0" hostname="INJ-IN-LAP-168">
+		<testcase name="listProducts: every documented response conforms to openapi.yaml" time="0.255903" classname="test"/>
+		<testcase name="getProduct: every documented response conforms to openapi.yaml" time="0.065203" classname="test"/>
+		<testcase name="createCart: every documented response conforms to openapi.yaml" time="0.052091" classname="test"/>
+		<testcase name="getCart: every documented response conforms to openapi.yaml" time="0.141025" classname="test"/>
+		<testcase name="addCartItem: every documented response conforms to openapi.yaml" time="0.110577" classname="test"/>
+		<testcase name="updateCartItem: every documented response conforms to openapi.yaml" time="0.049454" classname="test"/>
+		<testcase name="removeCartItem: every documented response conforms to openapi.yaml" time="0.055844" classname="test"/>
+		<testcase name="applyCoupon: every documented response conforms to openapi.yaml" time="0.080217" classname="test"/>
+		<testcase name="removeCoupon: every documented response conforms to openapi.yaml" time="0.081994" classname="test"/>
+		<testcase name="checkout: every documented response conforms to openapi.yaml" time="0.081304" classname="test" failure="POST /v1/carts/cart_0001/checkout: expected 201, got 409 {&amp;quot;error&amp;quot;:{&amp;quot;code&amp;quot;:&amp;quot;cart_closed&amp;quot;,&amp;quot;message&amp;quot;:&amp;quot;cart is checked_out&amp;quot;}}">
+			<failure type="testCodeFailure" message="POST /v1/carts/cart_0001/checkout: expected 201, got 409 {&amp;quot;error&amp;quot;:{&amp;quot;code&amp;quot;:&amp;quot;cart_closed&amp;quot;,&amp;quot;message&amp;quot;:&amp;quot;cart is checked_out&amp;quot;}}">
+[Error [ERR_TEST_FAILURE]: POST /v1/carts/cart_0001/checkout: expected 201, got 409 {"error":{"code":"cart_closed","message":"cart is checked_out"}}] {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: AssertionError [ERR_ASSERTION]: POST /v1/carts/cart_0001/checkout: expected 201, got 409 {"error":{"code":"cart_closed","message":"cart is checked_out"}}
+      at runTour (file:///C:/code%20playground/resume_folder/api-regression-suite/tests/contract.test.js:155:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+      at async TestContext.&lt;anonymous> (file:///C:/code%20playground/resume_folder/api-regression-suite/tests/helpers/harness.js:127:11)
+      at async Test.run (node:internal/test_runner/test:790:9)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:517:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 409,
+    expected: 201,
+    operator: 'strictEqual'
+  }
+}
+			</failure>
+		</testcase>
+		<testcase name="listOrders: every documented response conforms to openapi.yaml" time="0.096945" classname="test"/>
+		<testcase name="getOrder: every documented response conforms to openapi.yaml" time="0.104162" classname="test"/>
+		<testcase name="adminUpdateProduct: every documented response conforms to openapi.yaml" time="0.071814" classname="test"/>
+		<testcase name="setup requests made by the tours also conform (no undocumented statuses)" time="0.377269" classname="test" failure="POST /v1/carts/cart_0012/checkout: expected 201, got 409 {&amp;quot;error&amp;quot;:{&amp;quot;code&amp;quot;:&amp;quot;cart_closed&amp;quot;,&amp;quot;message&amp;quot;:&amp;quot;cart is checked_out&amp;quot;}}">
+			<failure type="testCodeFailure" message="POST /v1/carts/cart_0012/checkout: expected 201, got 409 {&amp;quot;error&amp;quot;:{&amp;quot;code&amp;quot;:&amp;quot;cart_closed&amp;quot;,&amp;quot;message&amp;quot;:&amp;quot;cart is checked_out&amp;quot;}}">
+[Error [ERR_TEST_FAILURE]: POST /v1/carts/cart_0012/checkout: expected 201, got 409 {"error":{"code":"cart_closed","message":"cart is checked_out"}}] {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: AssertionError [ERR_ASSERTION]: POST /v1/carts/cart_0012/checkout: expected 201, got 409 {"error":{"code":"cart_closed","message":"cart is checked_out"}}
+      at runTour (file:///C:/code%20playground/resume_folder/api-regression-suite/tests/contract.test.js:155:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+      at async file:///C:/code%20playground/resume_folder/api-regression-suite/tests/contract.test.js:169:44
+      at async TestContext.&lt;anonymous> (file:///C:/code%20playground/resume_folder/api-regression-suite/tests/helpers/harness.js:127:11)
+      at async Test.run (node:internal/test_runner/test:790:9)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:517:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 409,
+    expected: 201,
+    operator: 'strictEqual'
+  }
+}
+			</failure>
+		</testcase>
+		<testcase name="the tours cover 100% of documented (operation, status) pairs" time="0.516914" classname="test" failure="POST /v1/carts/cart_0001/checkout: expected 201, got 409 {&amp;quot;error&amp;quot;:{&amp;quot;code&amp;quot;:&amp;quot;cart_closed&amp;quot;,&amp;quot;message&amp;quot;:&amp;quot;cart is checked_out&amp;quot;}}">
+			<failure type="testCodeFailure" message="POST /v1/carts/cart_0001/checkout: expected 201, got 409 {&amp;quot;error&amp;quot;:{&amp;quot;code&amp;quot;:&amp;quot;cart_closed&amp;quot;,&amp;quot;message&amp;quot;:&amp;quot;cart is checked_out&amp;quot;}}">
+[Error [ERR_TEST_FAILURE]: POST /v1/carts/cart_0001/checkout: expected 201, got 409 {"error":{"code":"cart_closed","message":"cart is checked_out"}}] {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: AssertionError [ERR_ASSERTION]: POST /v1/carts/cart_0001/checkout: expected 201, got 409 {"error":{"code":"cart_closed","message":"cart is checked_out"}}
+      at runTour (file:///C:/code%20playground/resume_folder/api-regression-suite/tests/contract.test.js:155:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+      at async TestContext.&lt;anonymous> (file:///C:/code%20playground/resume_folder/api-regression-suite/tests/contract.test.js:179:26)
+      at async Test.run (node:internal/test_runner/test:790:9)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:517:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 409,
+    expected: 201,
+    operator: 'strictEqual'
+  }
+}
+			</failure>
+		</testcase>
+		<testcase name="unknown routes return the standard Error shape" time="0.033491" classname="test"/>
+	</testsuite>
+	<testsuite name="coupons" time="1.395103" disabled="0" errors="0" tests="16" failures="0" skipped="0" hostname="INJ-IN-LAP-168">
+		<testcase name="SAVE10 takes 10% off, rounded down to the cent (8999 -> 899)" time="0.413711" classname="test"/>
+		<testcase name="coupon codes are case-insensitive" time="0.076537" classname="test"/>
+		<testcase name="FIVEOFF takes a fixed 500 cents off" time="0.141850" classname="test"/>
+		<testcase name="FIVEOFF minimum subtotal edge: 1999 -> 422, 2000 -> 200" time="0.223752" classname="test"/>
+		<testcase name="a fixed coupon stops applying when the subtotal drops below its minimum" time="0.070327" classname="test"/>
+		<testcase name="SAVE10 applied 1 ms before expiry -> 200" time="0.083593" classname="test"/>
+		<testcase name="SAVE10 applied exactly at expiry -> 422" time="0.031855" classname="test"/>
+		<testcase name="SAVE10 applied 1 ms after expiry -> 422" time="0.030138" classname="test"/>
+		<testcase name="a coupon that expires between apply and checkout is rejected at checkout" time="0.055495" classname="test"/>
+		<testcase name="checkout 1 ms before expiry keeps the discount" time="0.055083" classname="test"/>
+		<testcase name="an already-expired coupon (SPRING25) is 422 coupon_expired" time="0.048198" classname="test"/>
+		<testcase name="an unknown coupon is 404 coupon_not_found" time="0.027082" classname="test"/>
+		<testcase name="applying the same coupon twice is 409 and the discount is not doubled" time="0.029506" classname="test"/>
+		<testcase name="a second, different coupon is also 409 (one coupon per cart)" time="0.040729" classname="test"/>
+		<testcase name="removing the coupon restores full price; removing again is 404" time="0.031340" classname="test"/>
+		<testcase name="a percent discount is recomputed when the cart changes" time="0.027881" classname="test"/>
+	</testsuite>
+	<testsuite name="e2e" time="0.777420" disabled="0" errors="0" tests="4" failures="0" skipped="0" hostname="INJ-IN-LAP-168">
+		<testcase name="browse -> cart -> edit -> coupon -> checkout -> order history (golden totals)" time="0.491365" classname="test"/>
+		<testcase name="two shoppers in parallel do not see or affect each other" time="0.132287" classname="test"/>
+		<testcase name="order history paginates: 3 orders with limit 2 -> pages of 2 and 1" time="0.089529" classname="test"/>
+		<testcase name="a declined card, then a good card, ends with exactly one paid order" time="0.059533" classname="test"/>
+	</testsuite>
+	<testsuite name="money" time="2.125780" disabled="0" errors="0" tests="16" failures="0" skipped="0" hostname="INJ-IN-LAP-168">
+		<testcase name="tax on 1 cents is 0 (8.25%, half-up)" time="0.677846" classname="test"/>
+		<testcase name="tax on 6 cents is 0 (8.25%, half-up)" time="0.058839" classname="test"/>
+		<testcase name="tax on 7 cents is 1 (8.25%, half-up)" time="0.089563" classname="test"/>
+		<testcase name="tax on 200 cents is 17 (8.25%, half-up)" time="0.028016" classname="test"/>
+		<testcase name="tax on 999 cents is 82 (8.25%, half-up)" time="0.044903" classname="test"/>
+		<testcase name="tax on 1000 cents is 83 (8.25%, half-up)" time="0.040269" classname="test"/>
+		<testcase name="tax on 1001 cents is 83 (8.25%, half-up)" time="0.030515" classname="test"/>
+		<testcase name="tax on 1212 cents is 100 (8.25%, half-up)" time="0.036401" classname="test"/>
+		<testcase name="every product at quantities 1, 3 and 7 yields integer, self-consistent totals" time="0.872207" classname="test"/>
+		<testcase name="golden cart: Odd-Cent Gizmo (1001) x1 totals 1683" time="0.026449" classname="test"/>
+		<testcase name="tax is charged on the discounted amount (8999 - 899 = 8100 -> tax 668)" time="0.031093" classname="test"/>
+		<testcase name="fixed coupon: tax on 1299*2 - 500 = 2098 is 173" time="0.034090" classname="test"/>
+		<testcase name="shipping edge: subtotal 4999 -> shipping 599, total 6010" time="0.028039" classname="test"/>
+		<testcase name="shipping edge: subtotal 5000 -> shipping 0, total 5413" time="0.033800" classname="test"/>
+		<testcase name="free-shipping threshold uses the discounted subtotal (5500 - 550 = 4950 pays shipping)" time="0.049541" classname="test"/>
+		<testcase name="the order charges exactly what the cart showed (3 x 1001 with SAVE10 = 3525)" time="0.039028" classname="test"/>
+	</testsuite>
+	<testsuite name="products" time="0.936604" disabled="0" errors="0" tests="13" failures="0" skipped="0" hostname="INJ-IN-LAP-168">
+		<testcase name="GET /products/{id} returns the seeded product" time="0.245275" classname="test"/>
+		<testcase name="GET /products/{id} for an unknown id is 404 product_not_found" time="0.030454" classname="test"/>
+		<testcase name="default page is 20 items, sorted by id, with next_offset 20" time="0.154135" classname="test"/>
+		<testcase name="last partial page has the final 3 items and next_offset null" time="0.058247" classname="test"/>
+		<testcase name="walking every page with limit=1 returns each product exactly once" time="0.153017" classname="test"/>
+		<testcase name="walking every page with limit=5 returns each product exactly once" time="0.034288" classname="test"/>
+		<testcase name="walking every page with limit=7 returns each product exactly once" time="0.094479" classname="test"/>
+		<testcase name="walking every page with limit=22 returns each product exactly once" time="0.030536" classname="test"/>
+		<testcase name="walking every page with limit=23 returns each product exactly once" time="0.019034" classname="test"/>
+		<testcase name="walking every page with limit=50 returns each product exactly once" time="0.013104" classname="test"/>
+		<testcase name="offset at and beyond the end returns an empty page" time="0.027776" classname="test"/>
+		<testcase name="limit boundaries: 1 and 50 accepted; 0, 51, -1, 1.5, abc rejected with 400" time="0.047202" classname="test"/>
+		<testcase name="offset boundaries: 0 accepted; -1 and x rejected with 400" time="0.024513" classname="test"/>
+	</testsuite>
+	<!-- tests 119 -->
+	<!-- suites 8 -->
+	<!-- pass 112 -->
+	<!-- fail 7 -->
+	<!-- cancelled 0 -->
+	<!-- skipped 0 -->
+	<!-- todo 0 -->
+	<!-- duration_ms 6399.82 -->
+</testsuites>

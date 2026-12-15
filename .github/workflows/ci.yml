@@ -1,0 +1,65 @@
+name: ci
+on: [push, pull_request]
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm }
+      - run: npm ci
+      - run: npm run lint
+
+  suite-correct-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm }
+      - run: npm ci
+      - name: Regression suite against the correct build (must pass)
+        run: node scripts/run-suite.js --target correct --junit junit-correct.xml
+      - name: Same suite, shuffled order and 8 concurrent tests per file (must still pass)
+        run: node scripts/run-suite.js --target correct
+        env: { TEST_SEED: "${{ github.run_number }}", TEST_CONCURRENCY: "8" }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: junit-correct, path: junit-correct.xml }
+
+  # Expected-failure job: proves the suite actually detects each seeded regression.
+  # A step succeeds only if the suite FAILS against the regression build.
+  suite-must-fail-on-regressions:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        target:
+          - float-money
+          - coupon-stacks
+          - qty-off-by-one
+          - 500-on-bad-input
+          - bola-cart
+          - idempotency-ignored
+          - idempotency-race
+          - pagination-drop-last
+          - contract-rename
+          - tax-before-discount
+          - inventory-not-decremented
+          - stale-price
+          - coupon-expiry-inclusive
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm }
+      - run: npm ci
+      - name: Suite must fail against ${{ matrix.target }}
+        run: |
+          if node scripts/run-suite.js --target "${{ matrix.target }}" --junit "junit-${{ matrix.target }}.xml"; then
+            echo "::error::regression build ${{ matrix.target }} was NOT caught by the suite"
+            exit 1
+          fi
+          echo "caught: ${{ matrix.target }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "junit-${{ matrix.target }}", path: "junit-${{ matrix.target }}.xml" }

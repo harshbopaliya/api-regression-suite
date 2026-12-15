@@ -1,0 +1,662 @@
+{
+  "suite": {
+    "runs": 20,
+    "failingRuns": 0,
+    "failedTests": 0,
+    "executions": 2380,
+    "median_wall_ms": 9555,
+    "min_wall_ms": 7971,
+    "max_wall_ms": 16620
+  },
+  "naive": {
+    "runs": 20,
+    "failingRuns": 20,
+    "failedTests": 105,
+    "executions": 200,
+    "median_wall_ms": 1727,
+    "min_wall_ms": 1371,
+    "max_wall_ms": 2063
+  },
+  "naiveFailCounts": {
+    "smoke › apply coupon": 20,
+    "smoke › get cart": 19,
+    "smoke › get order": 20,
+    "smoke › add item": 11,
+    "smoke › checkout": 16,
+    "smoke › update item": 19
+  },
+  "stability": [
+    {
+      "target": "float-money",
+      "caught_every_time": true,
+      "identical": true,
+      "counts": [
+        11,
+        11,
+        11,
+        11
+      ]
+    },
+    {
+      "target": "coupon-stacks",
+      "caught_every_time": true,
+      "identical": true,
+      "counts": [
+        5,
+        5,
+        5,
+        5
+      ]
+    },
+    {
+      "target": "qty-off-by-one",
+      "caught_every_time": true,
+      "identical": true,
+      "counts": [
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "target": "500-on-bad-input",
+      "caught_every_time": true,
+      "identical": true,
+      "counts": [
+        9,
+        9,
+        9,
+        9
+      ]
+    },
+    {
+      "target": "bola-cart",
+      "caught_every_time": true,
+      "identical": true,
+      "counts": [
+        8,
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "target": "idempotency-ignored",
+      "caught_every_time": true,
+      "identical": true,
+      "counts": [
+        7,
+        7,
+        7,
+        7
+      ]
+    },
+    {
+      "target": "idempotency-race",
+      "caught_every_time": true,
+      "identical": true,
+      "counts": [
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "target": "pagination-drop-last",
+      "caught_every_time": true,
+      "identical": true,
+      "counts": [
+        10,
+        10,
+        10,
+        10
+      ]
+    },
+    {
+      "target": "contract-rename",
+      "caught_every_time": true,
+      "identical": true,
+      "counts": [
+        12,
+        12,
+        12,
+        12
+      ]
+    },
+    {
+      "target": "tax-before-discount",
+      "caught_every_time": true,
+      "identical": true,
+      "counts": [
+        5,
+        5,
+        5,
+        5
+      ]
+    },
+    {
+      "target": "inventory-not-decremented",
+      "caught_every_time": true,
+      "identical": true,
+      "counts": [
+        6,
+        6,
+        6,
+        6
+      ]
+    },
+    {
+      "target": "stale-price",
+      "caught_every_time": true,
+      "identical": true,
+      "counts": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "target": "coupon-expiry-inclusive",
+      "caught_every_time": true,
+      "identical": true,
+      "counts": [
+        2,
+        2,
+        2,
+        2
+      ]
+    }
+  ],
+  "suiteRuns": [
+    {
+      "target": "correct",
+      "naive": false,
+      "seed": 1,
+      "concurrency": 8,
+      "wall_ms": 15925,
+      "tests": 119,
+      "failed": []
+    },
+    {
+      "target": "correct",
+      "naive": false,
+      "seed": 2,
+      "concurrency": 8,
+      "wall_ms": 16620,
+      "tests": 119,
+      "failed": []
+    },
+    {
+      "target": "correct",
+      "naive": false,
+      "seed": 3,
+      "concurrency": 8,
+      "wall_ms": 16089,
+      "tests": 119,
+      "failed": []
+    },
+    {
+      "target": "correct",
+      "naive": false,
+      "seed": 4,
+      "concurrency": 8,
+      "wall_ms": 10368,
+      "tests": 119,
+      "failed": []
+    },
+    {
+      "target": "correct",
+      "naive": false,
+      "seed": 5,
+      "concurrency": 8,
+      "wall_ms": 10890,
+      "tests": 119,
+      "failed": []
+    },
+    {
+      "target": "correct",
+      "naive": false,
+      "seed": 6,
+      "concurrency": 8,
+      "wall_ms": 8839,
+      "tests": 119,
+      "failed": []
+    },
+    {
+      "target": "correct",
+      "naive": false,
+      "seed": 7,
+      "concurrency": 8,
+      "wall_ms": 8549,
+      "tests": 119,
+      "failed": []
+    },
+    {
+      "target": "correct",
+      "naive": false,
+      "seed": 8,
+      "concurrency": 8,
+      "wall_ms": 9123,
+      "tests": 119,
+      "failed": []
+    },
+    {
+      "target": "correct",
+      "naive": false,
+      "seed": 9,
+      "concurrency": 8,
+      "wall_ms": 9555,
+      "tests": 119,
+      "failed": []
+    },
+    {
+      "target": "correct",
+      "naive": false,
+      "seed": 10,
+      "concurrency": 8,
+      "wall_ms": 9800,
+      "tests": 119,
+      "failed": []
+    },
+    {
+      "target": "correct",
+      "naive": false,
+      "seed": 11,
+      "concurrency": 8,
+      "wall_ms": 7971,
+      "tests": 119,
+      "failed": []
+    },
+    {
+      "target": "correct",
+      "naive": false,
+      "seed": 12,
+      "concurrency": 8,
+      "wall_ms": 8664,
+      "tests": 119,
+      "failed": []
+    },
+    {
+      "target": "correct",
+      "naive": false,
+      "seed": 13,
+      "concurrency": 8,
+      "wall_ms": 10432,
+      "tests": 119,
+      "failed": []
+    },
+    {
+      "target": "correct",
+      "naive": false,
+      "seed": 14,
+      "concurrency": 8,
+      "wall_ms": 12726,
+      "tests": 119,
+      "failed": []
+    },
+    {
+      "target": "correct",
+      "naive": false,
+      "seed": 15,
+      "concurrency": 8,
+      "wall_ms": 11487,
+      "tests": 119,
+      "failed": []
+    },
+    {
+      "target": "correct",
+      "naive": false,
+      "seed": 16,
+      "concurrency": 8,
+      "wall_ms": 9085,
+      "tests": 119,
+      "failed": []
+    },
+    {
+      "target": "correct",
+      "naive": false,
+      "seed": 17,
+      "concurrency": 8,
+      "wall_ms": 8421,
+      "tests": 119,
+      "failed": []
+    },
+    {
+      "target": "correct",
+      "naive": false,
+      "seed": 18,
+      "concurrency": 8,
+      "wall_ms": 8662,
+      "tests": 119,
+      "failed": []
+    },
+    {
+      "target": "correct",
+      "naive": false,
+      "seed": 19,
+      "concurrency": 8,
+      "wall_ms": 9284,
+      "tests": 119,
+      "failed": []
+    },
+    {
+      "target": "correct",
+      "naive": false,
+      "seed": 20,
+      "concurrency": 8,
+      "wall_ms": 9547,
+      "tests": 119,
+      "failed": []
+    }
+  ],
+  "naiveRuns": [
+    {
+      "target": "correct",
+      "naive": true,
+      "seed": 1,
+      "concurrency": 1,
+      "wall_ms": 1769,
+      "tests": 10,
+      "failed": [
+        "smoke › apply coupon",
+        "smoke › get cart",
+        "smoke › get order"
+      ]
+    },
+    {
+      "target": "correct",
+      "naive": true,
+      "seed": 2,
+      "concurrency": 1,
+      "wall_ms": 1630,
+      "tests": 10,
+      "failed": [
+        "smoke › add item",
+        "smoke › apply coupon",
+        "smoke › checkout",
+        "smoke › get cart",
+        "smoke › get order",
+        "smoke › update item"
+      ]
+    },
+    {
+      "target": "correct",
+      "naive": true,
+      "seed": 3,
+      "concurrency": 1,
+      "wall_ms": 1772,
+      "tests": 10,
+      "failed": [
+        "smoke › apply coupon",
+        "smoke › get cart",
+        "smoke › get order",
+        "smoke › update item"
+      ]
+    },
+    {
+      "target": "correct",
+      "naive": true,
+      "seed": 4,
+      "concurrency": 1,
+      "wall_ms": 1652,
+      "tests": 10,
+      "failed": [
+        "smoke › apply coupon",
+        "smoke › get cart",
+        "smoke › get order",
+        "smoke › update item"
+      ]
+    },
+    {
+      "target": "correct",
+      "naive": true,
+      "seed": 5,
+      "concurrency": 1,
+      "wall_ms": 1565,
+      "tests": 10,
+      "failed": [
+        "smoke › add item",
+        "smoke › apply coupon",
+        "smoke › checkout",
+        "smoke › get cart",
+        "smoke › get order",
+        "smoke › update item"
+      ]
+    },
+    {
+      "target": "correct",
+      "naive": true,
+      "seed": 6,
+      "concurrency": 1,
+      "wall_ms": 1878,
+      "tests": 10,
+      "failed": [
+        "smoke › apply coupon",
+        "smoke › checkout",
+        "smoke › get cart",
+        "smoke › get order",
+        "smoke › update item"
+      ]
+    },
+    {
+      "target": "correct",
+      "naive": true,
+      "seed": 7,
+      "concurrency": 1,
+      "wall_ms": 2063,
+      "tests": 10,
+      "failed": [
+        "smoke › apply coupon",
+        "smoke › checkout",
+        "smoke › get cart",
+        "smoke › get order",
+        "smoke › update item"
+      ]
+    },
+    {
+      "target": "correct",
+      "naive": true,
+      "seed": 8,
+      "concurrency": 1,
+      "wall_ms": 1919,
+      "tests": 10,
+      "failed": [
+        "smoke › apply coupon",
+        "smoke › checkout",
+        "smoke › get cart",
+        "smoke › get order",
+        "smoke › update item"
+      ]
+    },
+    {
+      "target": "correct",
+      "naive": true,
+      "seed": 9,
+      "concurrency": 1,
+      "wall_ms": 2037,
+      "tests": 10,
+      "failed": [
+        "smoke › apply coupon",
+        "smoke › checkout",
+        "smoke › get cart",
+        "smoke › get order",
+        "smoke › update item"
+      ]
+    },
+    {
+      "target": "correct",
+      "naive": true,
+      "seed": 10,
+      "concurrency": 1,
+      "wall_ms": 1758,
+      "tests": 10,
+      "failed": [
+        "smoke › add item",
+        "smoke › apply coupon",
+        "smoke › checkout",
+        "smoke › get cart",
+        "smoke › get order",
+        "smoke › update item"
+      ]
+    },
+    {
+      "target": "correct",
+      "naive": true,
+      "seed": 11,
+      "concurrency": 1,
+      "wall_ms": 1869,
+      "tests": 10,
+      "failed": [
+        "smoke › add item",
+        "smoke › apply coupon",
+        "smoke › checkout",
+        "smoke › get cart",
+        "smoke › get order",
+        "smoke › update item"
+      ]
+    },
+    {
+      "target": "correct",
+      "naive": true,
+      "seed": 12,
+      "concurrency": 1,
+      "wall_ms": 2016,
+      "tests": 10,
+      "failed": [
+        "smoke › add item",
+        "smoke › apply coupon",
+        "smoke › checkout",
+        "smoke › get cart",
+        "smoke › get order",
+        "smoke › update item"
+      ]
+    },
+    {
+      "target": "correct",
+      "naive": true,
+      "seed": 13,
+      "concurrency": 1,
+      "wall_ms": 1727,
+      "tests": 10,
+      "failed": [
+        "smoke › add item",
+        "smoke › apply coupon",
+        "smoke › checkout",
+        "smoke › get cart",
+        "smoke › get order",
+        "smoke › update item"
+      ]
+    },
+    {
+      "target": "correct",
+      "naive": true,
+      "seed": 14,
+      "concurrency": 1,
+      "wall_ms": 1632,
+      "tests": 10,
+      "failed": [
+        "smoke › apply coupon",
+        "smoke › checkout",
+        "smoke › get cart",
+        "smoke › get order",
+        "smoke › update item"
+      ]
+    },
+    {
+      "target": "correct",
+      "naive": true,
+      "seed": 15,
+      "concurrency": 1,
+      "wall_ms": 1580,
+      "tests": 10,
+      "failed": [
+        "smoke › apply coupon",
+        "smoke › get order",
+        "smoke › update item"
+      ]
+    },
+    {
+      "target": "correct",
+      "naive": true,
+      "seed": 16,
+      "concurrency": 1,
+      "wall_ms": 1417,
+      "tests": 10,
+      "failed": [
+        "smoke › add item",
+        "smoke › apply coupon",
+        "smoke › checkout",
+        "smoke › get cart",
+        "smoke › get order",
+        "smoke › update item"
+      ]
+    },
+    {
+      "target": "correct",
+      "naive": true,
+      "seed": 17,
+      "concurrency": 1,
+      "wall_ms": 1371,
+      "tests": 10,
+      "failed": [
+        "smoke › add item",
+        "smoke › apply coupon",
+        "smoke › checkout",
+        "smoke › get cart",
+        "smoke › get order",
+        "smoke › update item"
+      ]
+    },
+    {
+      "target": "correct",
+      "naive": true,
+      "seed": 18,
+      "concurrency": 1,
+      "wall_ms": 1424,
+      "tests": 10,
+      "failed": [
+        "smoke › add item",
+        "smoke › apply coupon",
+        "smoke › checkout",
+        "smoke › get cart",
+        "smoke › get order",
+        "smoke › update item"
+      ]
+    },
+    {
+      "target": "correct",
+      "naive": true,
+      "seed": 19,
+      "concurrency": 1,
+      "wall_ms": 1558,
+      "tests": 10,
+      "failed": [
+        "smoke › add item",
+        "smoke › apply coupon",
+        "smoke › checkout",
+        "smoke › get cart",
+        "smoke › get order",
+        "smoke › update item"
+      ]
+    },
+    {
+      "target": "correct",
+      "naive": true,
+      "seed": 20,
+      "concurrency": 1,
+      "wall_ms": 1408,
+      "tests": 10,
+      "failed": [
+        "smoke › add item",
+        "smoke › apply coupon",
+        "smoke › checkout",
+        "smoke › get cart",
+        "smoke › get order",
+        "smoke › update item"
+      ]
+    }
+  ]
+}

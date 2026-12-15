@@ -1,0 +1,293 @@
+[
+  {
+    "target": "correct",
+    "suite": "naive",
+    "exit_code": 0,
+    "wall_ms": 4901,
+    "failed": []
+  },
+  {
+    "target": "float-money",
+    "suite": "regression",
+    "exit_code": 1,
+    "wall_ms": 7550,
+    "failed": [
+      "contract › getCart: every documented response conforms to openapi.yaml",
+      "contract › addCartItem: every documented response conforms to openapi.yaml",
+      "contract › checkout: every documented response conforms to openapi.yaml",
+      "contract › listOrders: every documented response conforms to openapi.yaml",
+      "contract › getOrder: every documented response conforms to openapi.yaml",
+      "contract › setup requests made by the tours also conform (no undocumented statuses)",
+      "contract › the tours cover 100% of documented (operation, status) pairs",
+      "money › tax on 1001 cents is 83 (8.25%, half-up)",
+      "money › every product at quantities 1, 3 and 7 yields integer, self-consistent totals",
+      "money › golden cart: Odd-Cent Gizmo (1001) x1 totals 1683",
+      "money › fixed coupon: tax on 1299*2 - 500 = 2098 is 173"
+    ]
+  },
+  {
+    "target": "float-money",
+    "suite": "naive",
+    "exit_code": 0,
+    "wall_ms": 3254,
+    "failed": []
+  },
+  {
+    "target": "correct",
+    "suite": "regression",
+    "exit_code": 0,
+    "wall_ms": 11496,
+    "failed": []
+  },
+  {
+    "target": "coupon-stacks",
+    "suite": "naive",
+    "exit_code": 0,
+    "wall_ms": 4483,
+    "failed": []
+  },
+  {
+    "target": "qty-off-by-one",
+    "suite": "naive",
+    "exit_code": 0,
+    "wall_ms": 2693,
+    "failed": []
+  },
+  {
+    "target": "coupon-stacks",
+    "suite": "regression",
+    "exit_code": 1,
+    "wall_ms": 9442,
+    "failed": [
+      "contract › applyCoupon: every documented response conforms to openapi.yaml",
+      "contract › setup requests made by the tours also conform (no undocumented statuses)",
+      "contract › the tours cover 100% of documented (operation, status) pairs",
+      "coupons › applying the same coupon twice is 409 and the discount is not doubled",
+      "coupons › a second, different coupon is also 409 (one coupon per cart)"
+    ]
+  },
+  {
+    "target": "500-on-bad-input",
+    "suite": "naive",
+    "exit_code": 0,
+    "wall_ms": 3970,
+    "failed": []
+  },
+  {
+    "target": "qty-off-by-one",
+    "suite": "regression",
+    "exit_code": 1,
+    "wall_ms": 10717,
+    "failed": [
+      "cart › add quantity 10 -> 201",
+      "cart › summed line quantity: 6+4 = 10 is allowed, 6+5 = 11 is 409 quantity_limit_exceeded",
+      "cart › update quantity to 10 -> 200"
+    ]
+  },
+  {
+    "target": "500-on-bad-input",
+    "suite": "regression",
+    "exit_code": 1,
+    "wall_ms": 9180,
+    "failed": [
+      "cart › add item with missing product_id -> 400 validation_error",
+      "cart › add item with numeric product_id -> 400 validation_error",
+      "cart › add item with empty product_id -> 400 validation_error",
+      "cart › add item with unknown field -> 400 validation_error",
+      "cart › add item with array body -> 400 validation_error",
+      "cart › add item with empty object -> 400 validation_error",
+      "contract › addCartItem: every documented response conforms to openapi.yaml",
+      "contract › setup requests made by the tours also conform (no undocumented statuses)",
+      "contract › the tours cover 100% of documented (operation, status) pairs"
+    ]
+  },
+  {
+    "target": "bola-cart",
+    "suite": "naive",
+    "exit_code": 0,
+    "wall_ms": 2820,
+    "failed": []
+  },
+  {
+    "target": "idempotency-ignored",
+    "suite": "naive",
+    "exit_code": 0,
+    "wall_ms": 3006,
+    "failed": []
+  },
+  {
+    "target": "bola-cart",
+    "suite": "regression",
+    "exit_code": 1,
+    "wall_ms": 7520,
+    "failed": [
+      "auth › BOLA: bob cannot read alice's cart (404, same body as a missing cart)",
+      "auth › BOLA: bob cannot modify alice's cart in any way, and it is unchanged afterwards",
+      "auth › BOLA: bob cannot check out alice's cart",
+      "contract › getCart: every documented response conforms to openapi.yaml",
+      "contract › addCartItem: every documented response conforms to openapi.yaml",
+      "contract › checkout: every documented response conforms to openapi.yaml",
+      "contract › setup requests made by the tours also conform (no undocumented statuses)",
+      "contract › the tours cover 100% of documented (operation, status) pairs"
+    ]
+  },
+  {
+    "target": "idempotency-race",
+    "suite": "naive",
+    "exit_code": 0,
+    "wall_ms": 2422,
+    "failed": []
+  },
+  {
+    "target": "idempotency-ignored",
+    "suite": "regression",
+    "exit_code": 1,
+    "wall_ms": 6689,
+    "failed": [
+      "checkout › retrying with the same key replays the same order (no second order, no second charge)",
+      "checkout › reusing a key with a different body is 422 idempotency_key_reused",
+      "checkout › concurrency: 8 simultaneous requests with one key produce exactly one order and one charge",
+      "checkout › a declined payment is 402, restores stock, reopens the cart, and is replayed for the same key",
+      "contract › checkout: every documented response conforms to openapi.yaml",
+      "contract › setup requests made by the tours also conform (no undocumented statuses)",
+      "contract › the tours cover 100% of documented (operation, status) pairs"
+    ]
+  },
+  {
+    "target": "pagination-drop-last",
+    "suite": "naive",
+    "exit_code": 0,
+    "wall_ms": 3018,
+    "failed": []
+  },
+  {
+    "target": "idempotency-race",
+    "suite": "regression",
+    "exit_code": 1,
+    "wall_ms": 7740,
+    "failed": [
+      "checkout › concurrency: 8 simultaneous requests with one key produce exactly one order and one charge",
+      "checkout › concurrency: two different keys on one cart at once -> one order, one 409",
+      "checkout › concurrency: two buyers race for the last unit -> one order, stock never negative"
+    ]
+  },
+  {
+    "target": "contract-rename",
+    "suite": "naive",
+    "exit_code": 0,
+    "wall_ms": 2509,
+    "failed": []
+  },
+  {
+    "target": "pagination-drop-last",
+    "suite": "regression",
+    "exit_code": 1,
+    "wall_ms": 8767,
+    "failed": [
+      "e2e › browse -> cart -> edit -> coupon -> checkout -> order history (golden totals)",
+      "e2e › two shoppers in parallel do not see or affect each other",
+      "e2e › order history paginates: 3 orders with limit 2 -> pages of 2 and 1",
+      "products › last partial page has the final 3 items and next_offset null",
+      "products › walking every page with limit=1 returns each product exactly once",
+      "products › walking every page with limit=5 returns each product exactly once",
+      "products › walking every page with limit=7 returns each product exactly once",
+      "products › walking every page with limit=22 returns each product exactly once",
+      "products › walking every page with limit=23 returns each product exactly once",
+      "products › walking every page with limit=50 returns each product exactly once"
+    ]
+  },
+  {
+    "target": "contract-rename",
+    "suite": "regression",
+    "exit_code": 1,
+    "wall_ms": 5856,
+    "failed": [
+      "cart › adding an item creates a line priced from the catalogue",
+      "contract › getCart: every documented response conforms to openapi.yaml",
+      "contract › addCartItem: every documented response conforms to openapi.yaml",
+      "contract › updateCartItem: every documented response conforms to openapi.yaml",
+      "contract › removeCartItem: every documented response conforms to openapi.yaml",
+      "contract › applyCoupon: every documented response conforms to openapi.yaml",
+      "contract › removeCoupon: every documented response conforms to openapi.yaml",
+      "contract › checkout: every documented response conforms to openapi.yaml",
+      "contract › listOrders: every documented response conforms to openapi.yaml",
+      "contract › getOrder: every documented response conforms to openapi.yaml",
+      "contract › setup requests made by the tours also conform (no undocumented statuses)",
+      "contract › the tours cover 100% of documented (operation, status) pairs"
+    ]
+  },
+  {
+    "target": "tax-before-discount",
+    "suite": "naive",
+    "exit_code": 0,
+    "wall_ms": 3772,
+    "failed": []
+  },
+  {
+    "target": "inventory-not-decremented",
+    "suite": "naive",
+    "exit_code": 0,
+    "wall_ms": 1719,
+    "failed": []
+  },
+  {
+    "target": "tax-before-discount",
+    "suite": "regression",
+    "exit_code": 1,
+    "wall_ms": 7170,
+    "failed": [
+      "e2e › browse -> cart -> edit -> coupon -> checkout -> order history (golden totals)",
+      "money › tax is charged on the discounted amount (8999 - 899 = 8100 -> tax 668)",
+      "money › fixed coupon: tax on 1299*2 - 500 = 2098 is 173",
+      "money › free-shipping threshold uses the discounted subtotal (5500 - 550 = 4950 pays shipping)",
+      "money › the order charges exactly what the cart showed (3 x 1001 with SAVE10 = 3525)"
+    ]
+  },
+  {
+    "target": "inventory-not-decremented",
+    "suite": "regression",
+    "exit_code": 1,
+    "wall_ms": 6765,
+    "failed": [
+      "checkout › checkout decrements stock by exactly the ordered quantities",
+      "checkout › after the last unit is sold, nobody else can add it",
+      "checkout › concurrency: 8 simultaneous requests with one key produce exactly one order and one charge",
+      "checkout › concurrency: two buyers race for the last unit -> one order, stock never negative",
+      "checkout › a declined payment is 402, restores stock, reopens the cart, and is replayed for the same key",
+      "e2e › browse -> cart -> edit -> coupon -> checkout -> order history (golden totals)"
+    ]
+  },
+  {
+    "target": "stale-price",
+    "suite": "naive",
+    "exit_code": 0,
+    "wall_ms": 3571,
+    "failed": []
+  },
+  {
+    "target": "coupon-expiry-inclusive",
+    "suite": "naive",
+    "exit_code": 0,
+    "wall_ms": 3014,
+    "failed": []
+  },
+  {
+    "target": "stale-price",
+    "suite": "regression",
+    "exit_code": 1,
+    "wall_ms": 12502,
+    "failed": [
+      "checkout › the order uses the current price, not the price when the item was added"
+    ]
+  },
+  {
+    "target": "coupon-expiry-inclusive",
+    "suite": "regression",
+    "exit_code": 1,
+    "wall_ms": 11193,
+    "failed": [
+      "coupons › SAVE10 applied exactly at expiry -> 422",
+      "coupons › a coupon that expires between apply and checkout is rejected at checkout"
+    ]
+  }
+]

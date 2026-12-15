@@ -1,0 +1,31 @@
+{
+  "name": "api-regression-suite",
+  "version": "1.0.0",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node scripts/run-suite.js",
+    "test:against": "node scripts/run-suite.js --target",
+    "lint": "eslint . --max-warnings=0",
+    "matrix": "node scripts/matrix.js",
+    "determinism": "node scripts/determinism.js",
+    "test:naive": "node scripts/run-suite.js --naive"
+  },
+  "license": "MIT",
+  "description": "ShopCart checkout API + a deterministic API regression suite that catches 13 seeded regression builds",
+  "dependencies": {
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "express": "^4.22.3",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "globals": "^17.15.0"
+  },
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20.11"
+  }
+}
